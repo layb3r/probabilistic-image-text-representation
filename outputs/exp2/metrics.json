@@ -1,0 +1,262 @@
+{
+  "model_id": "SanghyukChun/PCMEPP-ViT-B-16-CC3M-12M-RedCaps-256M",
+  "part_a1_text_specificity": {
+    "generic_higher_count": 1,
+    "total_pairs": 8,
+    "mean_specific_sigma2_l1": 0.07251977920532227,
+    "mean_generic_sigma2_l1": 0.07031594216823578,
+    "pairs": [
+      {
+        "specific": "A red double-decker bus parked next to Big Ben in London",
+        "generic": "A vehicle on a street",
+        "specific_sigma2_l1": 0.07283787429332733,
+        "generic_sigma2_l1": 0.06870907545089722
+      },
+      {
+        "specific": "Two tabby cats sleeping side by side on a pink sofa with TV remotes",
+        "generic": "Animals resting indoors",
+        "specific_sigma2_l1": 0.07104121893644333,
+        "generic_sigma2_l1": 0.06862066686153412
+      },
+      {
+        "specific": "A snowboarder in a blue jacket doing a mid-air grab above a snowy mountain",
+        "generic": "A person doing a sport outside",
+        "specific_sigma2_l1": 0.07376676052808762,
+        "generic_sigma2_l1": 0.071579210460186
+      },
+      {
+        "specific": "A pepperoni pizza with melted mozzarella and fresh basil on a wooden table",
+        "generic": "Food on a surface",
+        "specific_sigma2_l1": 0.07660777866840363,
+        "generic_sigma2_l1": 0.07063240557909012
+      },
+      {
+        "specific": "A golden retriever catching a yellow frisbee on a sunny green lawn",
+        "generic": "A pet playing in a park",
+        "specific_sigma2_l1": 0.06921404600143433,
+        "generic_sigma2_l1": 0.06784216314554214
+      },
+      {
+        "specific": "A commercial Boeing airliner flying across a clear blue sky",
+        "generic": "Something flying in the sky",
+        "specific_sigma2_l1": 0.07313621044158936,
+        "generic_sigma2_l1": 0.07203958183526993
+      },
+      {
+        "specific": "A wooden sailboat anchored in a calm turquoise harbor at sunset",
+        "generic": "A boat on the water",
+        "specific_sigma2_l1": 0.07269644737243652,
+        "generic_sigma2_l1": 0.07102886587381363
+      },
+      {
+        "specific": "A chef slicing fresh carrots on a wooden cutting board in a restaurant kitchen",
+        "generic": "Someone preparing a meal",
+        "specific_sigma2_l1": 0.07085786759853363,
+        "generic_sigma2_l1": 0.07207554578781128
+      }
+    ]
+  },
+  "part_a2_prompt_uncertainty": {
+    "class_name": "cat",
+    "min_sigma2_l1": 0.06677205115556717,
+    "max_sigma2_l1": 0.07460138201713562,
+    "most_certain_top8": [
+      {
+        "prompt": "a photo of the large cat.",
+        "sigma2_l1": 0.06677205115556717
+      },
+      {
+        "prompt": "a photo of a large cat.",
+        "sigma2_l1": 0.06688477843999863
+      },
+      {
+        "prompt": "the cat in a video game.",
+        "sigma2_l1": 0.06718829274177551
+      },
+      {
+        "prompt": "a rendering of the cat.",
+        "sigma2_l1": 0.06738642603158951
+      },
+      {
+        "prompt": "a rendering of a cat.",
+        "sigma2_l1": 0.06765846908092499
+      },
+      {
+        "prompt": "a cat in a video game.",
+        "sigma2_l1": 0.06774958968162537
+      },
+      {
+        "prompt": "a photo of many cat.",
+        "sigma2_l1": 0.06775300204753876
+      },
+      {
+        "prompt": "a black and white photo of a cat.",
+        "sigma2_l1": 0.06782792508602142
+      }
+    ],
+    "most_uncertain_top8": [
+      {
+        "prompt": "a embroidered cat.",
+        "sigma2_l1": 0.07460138201713562
+      },
+      {
+        "prompt": "the embroidered cat.",
+        "sigma2_l1": 0.07346919924020767
+      },
+      {
+        "prompt": "a plushie cat.",
+        "sigma2_l1": 0.07341255247592926
+      },
+      {
+        "prompt": "the plushie cat.",
+        "sigma2_l1": 0.07327369600534439
+      },
+      {
+        "prompt": "art of the cat.",
+        "sigma2_l1": 0.07280406355857849
+      },
+      {
+        "prompt": "itap of my cat.",
+        "sigma2_l1": 0.07278803735971451
+      },
+      {
+        "prompt": "art of a cat.",
+        "sigma2_l1": 0.07214468717575073
+      },
+      {
+        "prompt": "itap of the cat.",
+        "sigma2_l1": 0.07210715115070343
+      }
+    ]
+  },
+  "part_b_visual_degradation": {
+    "num_images": 8,
+    "blur_radii": [
+      0,
+      2,
+      4,
+      8,
+      12,
+      16
+    ],
+    "blur_mean": [
+      0.09958254545927048,
+      0.09692995250225067,
+      0.08867363631725311,
+      0.07216023653745651,
+      0.06777311861515045,
+      0.07091811299324036
+    ],
+    "blur_std": [
+      0.006867618765681982,
+      0.006453034467995167,
+      0.008630652911961079,
+      0.010936949402093887,
+      0.012189246714115143,
+      0.011987661942839622
+    ],
+    "occlusion_ratios": [
+      0.0,
+      0.15,
+      0.3,
+      0.45,
+      0.6,
+      0.75
+    ],
+    "occlusion_mean": [
+      0.09958254545927048,
+      0.09334701299667358,
+      0.09042544662952423,
+      0.08764293789863586,
+      0.0813753604888916,
+      0.07653922587633133
+    ],
+    "occlusion_std": [
+      0.006867618765681982,
+      0.0067389002069830894,
+      0.007361594587564468,
+      0.007687905337661505,
+      0.004315017256885767,
+      0.005159207619726658
+    ],
+    "mixup_lambdas": [
+      1.0,
+      0.85,
+      0.7,
+      0.5,
+      0.3,
+      0.15,
+      0.0
+    ],
+    "mixup_mean": [
+      0.09958254545927048,
+      0.09802193939685822,
+      0.09539315104484558,
+      0.09316019713878632,
+      0.09417895972728729,
+      0.09606815874576569,
+      0.09515994042158127
+    ],
+    "mixup_std": [
+      0.006867618765681982,
+      0.0060609327629208565,
+      0.006444088649004698,
+      0.0064704278483986855,
+      0.005413422826677561,
+      0.006976339966058731,
+      0.00701625132933259
+    ]
+  },
+  "part_c_selective_retrieval": {
+    "num_pairs": 40,
+    "reject_fracs": [
+      0.0,
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5
+    ],
+    "i2t_csd_r1": [
+      75.0,
+      75.0,
+      81.25,
+      78.57142639160156,
+      75.0,
+      70.0
+    ],
+    "i2t_mean_r1": [
+      75.0,
+      75.0,
+      81.25,
+      78.57142639160156,
+      75.0,
+      70.0
+    ],
+    "i2t_spearman_rho": 0.010003126465607108,
+    "i2t_top1_changed_by_sigma_pct": 0.0,
+    "t2i_csd_r1": [
+      72.5,
+      75.0,
+      81.25,
+      78.57142639160156,
+      79.16667175292969,
+      75.0
+    ],
+    "t2i_mean_r1": [
+      72.5,
+      75.0,
+      81.25,
+      78.57142639160156,
+      79.16667175292969,
+      75.0
+    ],
+    "t2i_spearman_rho": -0.19158793004713232,
+    "t2i_top1_changed_by_sigma_pct": 0.0,
+    "scale_comparison": {
+      "mu_dist_std": 0.25624650716781616,
+      "v_sigma2_l1_std": 0.008285586722195148,
+      "t_sigma2_l1_std": 0.0013275796081870794
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "hnm": {
+    "certain_sigma2_mean": 1.0,
+    "uncertain_sigma2_mean": 1.0,
+    "uncertainty_ratio": 1.0,
+    "certain_1nn_acc": 0.8552
+  },
+  "sum": {
+    "certain_sigma2_mean": 1.0,
+    "uncertain_sigma2_mean": 1.0,
+    "uncertainty_ratio": 1.0,
+    "certain_1nn_acc": 1.0
+  },
+  "wdist": {
+    "certain_sigma2_mean": 2.7794,
+    "uncertain_sigma2_mean": 3.5544,
+    "uncertainty_ratio": 1.2788,
+    "certain_1nn_acc": 1.0
+  },
+  "csd": {
+    "certain_sigma2_mean": 1.1535,
+    "uncertain_sigma2_mean": 3.421,
+    "uncertainty_ratio": 2.9656,
+    "certain_1nn_acc": 1.0
+  }
+}

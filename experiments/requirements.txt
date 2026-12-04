@@ -1,0 +1,21 @@
+# Core dependencies for Seminar Experiments 1, 2, and 3
+torch>=2.0.0
+torchvision>=0.15.0
+numpy>=1.24.0
+matplotlib>=3.7.0
+pillow>=10.0.0
+tqdm>=4.65.0
+scipy>=1.10.0
+
+# Required for Experiment 2 (Pretrained HuggingFace PCME++ model)
+transformers>=4.30.0
+huggingface_hub>=0.16.0
+ftfy>=6.1.0
+regex>=2023.0.0
+requests>=2.31.0
+
+# Required for Experiment 3 (FAISS ANN + sigma^2 re-ranking)
+faiss-cpu>=1.7.4
+
+# Optional: for animated GIF export in Experiment 1
+imageio>=2.31.0
