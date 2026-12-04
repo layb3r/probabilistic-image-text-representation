@@ -85,7 +85,7 @@ python experiments/exp1_toy_2d.py --epochs 500 --save-gif
 - **Part B — Visual Degradation / Ambiguity Stress Test (Averaged over 8 Images):**
   - Evaluates $\|\sigma_v^2\|_1$ (mean $\pm$ std across 8 images) under three controlled progressions:
     1. **Gaussian Blur:** radius $\in \{0, 2, 4, 8, 12, 16\}$ px
-    2. **Center Occlusion:** occluded area $\in \{0\%, 15\%, 30\%, 45\%, 60\%, 75\%\}$
+    2. **Center Occlusion:** occluded area $\in \{0\text{%}, 15\text{%}, 30\text{%}, 45\text{%}, 60\text{%}, 75\text{%}\}$
     3. **Image Mixup:** $\lambda \cdot I_1 + (1-\lambda) \cdot I_2$ for $\lambda \in \{1.0, 0.85, 0.7, 0.5, 0.3, 0.15, 0.0\}$
   - *Observed behavior (OOD limitation):* Mild blur / Mixup raises $\sigma_v^2$, while heavy synthetic blur or black-box occlusion causes $\sigma_v^2$ to **drop**—demonstrating **OOD overconfidence** because the pretrained model was never trained on heavy synthetic corruptions (and MSDA was disabled during pretraining).
 - **Part C — Selective Retrieval (Risk-Coverage Curve):**
