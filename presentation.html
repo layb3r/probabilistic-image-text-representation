@@ -663,9 +663,39 @@
           <ul class="clean">
             <li><strong>Many-to-many reality, 1-to-1 labels:</strong> Plausible matches are penalized as negatives.</li>
             <li><strong>Deterministic models + HNM</strong> push semantically identical items apart, twisting the embedding space.</li>
-            <li><strong>Key idea:</strong> Encode each input as a <strong>probability distribution</strong> $Z \sim \mathcal{N}(\mu, \sigma^2)$.</li>
           </ul>
         </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- BRIDGE: PAIR AMBIGUITY TO PER-INPUT AMBIGUITY                -->
+    <!-- ============================================================ -->
+    <section class="slide" data-title="Reformulation">
+      <div class="kicker"><span class="dot"></span>02 · Reformulation</div>
+      <h2>From Ambiguous Pairs to Ambiguous Inputs</h2>
+      <div class="content" style="gap: clamp(16px, 2.6vh, 28px);">
+        <div class="grid-2" style="align-items: stretch;">
+          <div class="card warn">
+            <h3 style="color: var(--coral);">Pair-specific view</h3>
+            <p>“How ambiguous is the match between <strong>this image and this caption</strong>?”</p>
+            <p style="margin-top: 10px;">But each encoder sees only its own input, so neither $\sigma_v^2$ nor $\sigma_t^2$ can depend on the partner.</p>
+          </div>
+          <div class="card mint">
+            <h3 style="color: var(--mint-700);">Per-input view</h3>
+            <p>“How many partners could <strong>this input</strong> plausibly match?”</p>
+            <p style="margin-top: 10px;">“A dog” fits many images (expect larger $\sigma_t^2$). “A corgi in a red raincoat jumping a puddle” fits few (expect smaller $\sigma_t^2$).</p>
+          </div>
+        </div>
+
+        <div class="formula-box">
+          $$x_v \mapsto \mathcal{N}(\mu_v, \sigma_v^2), \qquad x_t \mapsto \mathcal{N}(\mu_t, \sigma_t^2)$$
+        </div>
+
+        <ul class="clean">
+          <li><strong>Key idea:</strong> Encode each input as a <strong>probability distribution</strong> $Z \sim \mathcal{N}(\mu, \sigma^2)$, where $\sigma^2$ describes that input’s own ambiguity.</li>
+          <li><strong>How it can be learned:</strong> Training compares each input with many partners, so $\sigma^2$ can absorb how they match. This is a tendency to test, not a guarantee.</li>
+        </ul>
       </div>
     </section>
 
@@ -673,7 +703,7 @@
     <!-- SLIDE 3: WHY PRIOR PCME FELL SHORT -> PCME++ PILLARS         -->
     <!-- ============================================================ -->
     <section class="slide" data-title="From PCME to PCME++">
-      <div class="kicker"><span class="dot"></span>02 · Background</div>
+      <div class="kicker"><span class="dot"></span>03 · Background</div>
       <h2>Why Prior Probabilistic ITM (PCME) Needed an Upgrade</h2>
       <div class="content" style="gap: 32px;">
         <div class="grid-2">
@@ -710,7 +740,7 @@
     <!-- SLIDE 4: METHODOLOGY - CSD VS WASSERSTEIN-2                  -->
     <!-- ============================================================ -->
     <section class="slide" data-title="Closed-Form Sampled Distance">
-      <div class="kicker"><span class="dot"></span>03 · Methodology</div>
+      <div class="kicker"><span class="dot"></span>04 · Methodology</div>
       <h2>Closed-Form Sampled Distance (CSD)</h2>
       <div class="content" style="gap: 28px;">
         <div class="formula-box">
@@ -746,7 +776,7 @@
     <!-- SLIDE 5: ARCHITECTURE + PP & MSDA                            -->
     <!-- ============================================================ -->
     <section class="slide" data-title="Architecture & Optimization">
-      <div class="kicker"><span class="dot"></span>04 · Architecture &amp; Optimization</div>
+      <div class="kicker"><span class="dot"></span>05 · Architecture &amp; Optimization</div>
       <h2>Dual-Encoder Architecture &amp; Soft-Label Training</h2>
       <div class="content grid-2-wide">
         <div class="card" style="padding: 24px 28px;">
@@ -810,7 +840,7 @@
     <!-- SLIDE 6: PAPER BENCHMARK HIGHLIGHTS                          -->
     <!-- ============================================================ -->
     <section class="slide" data-title="Paper Benchmark Results">
-      <div class="kicker"><span class="dot"></span>05 · Paper Highlights</div>
+      <div class="kicker"><span class="dot"></span>06 · Paper Highlights</div>
       <h2>Where PCME++ Shines: Scaling &amp; Noisy Data</h2>
       <div class="content grid-2">
         <div class="card">
@@ -873,7 +903,7 @@
     <!-- SLIDE 7: EXPERIMENT 1 - 2D TOY DEMO                          -->
     <!-- ============================================================ -->
     <section class="slide" data-title="Experiment 1: 2D Toy Demo">
-      <div class="kicker"><span class="dot"></span>06 · Our Experiment 1</div>
+      <div class="kicker"><span class="dot"></span>07 · Our Experiment 1</div>
       <h2>2D Toy Proof: CSD Separates Ambiguity Cleanly</h2>
       <div class="content" style="gap: 22px;">
         <div class="fig-frame">
@@ -901,7 +931,7 @@
     <!-- SLIDE 8: EXPERIMENT 2A2 - PROMPT UNCERTAINTY (STRENGTH)      -->
     <!-- ============================================================ -->
     <section class="slide" data-title="Experiment 2: Prompt Filtering">
-      <div class="kicker"><span class="dot"></span>07 · Our Experiment 2 (Strength)</div>
+      <div class="kicker"><span class="dot"></span>08 · Our Experiment 2 (Strength)</div>
       <h2>Pretrained $\sigma_t^2$ Flags Noisy CLIP Prompt Templates</h2>
       <div class="content" style="gap: 22px;">
         <div class="fig-frame">
@@ -923,7 +953,7 @@
     <!-- SLIDE 9: EXPERIMENT 3A - GALLERY SCALING                     -->
     <!-- ============================================================ -->
     <section class="slide" data-title="Experiment 3a: Gallery Scaling">
-      <div class="kicker"><span class="dot"></span>08 · Our Experiment 3 (IR Scalability, 1/2)</div>
+      <div class="kicker"><span class="dot"></span>09 · Our Experiment 3 (IR Scalability, 1/2)</div>
       <h2>Closed-Form CSD + FAISS Scales with Gallery Size</h2>
       <div class="content" style="gap: 22px;">
         <div class="fig-frame">
@@ -951,7 +981,7 @@
     <!-- SLIDE 10: EXPERIMENT 3B - MC SAMPLE SCALING                  -->
     <!-- ============================================================ -->
     <section class="slide" data-title="Experiment 3b: MC Sample Scaling">
-      <div class="kicker"><span class="dot"></span>08 · Our Experiment 3 (IR Scalability, 2/2)</div>
+      <div class="kicker"><span class="dot"></span>09 · Our Experiment 3 (IR Scalability, 2/2)</div>
       <h2>CSD Cost Stays Constant as PCME Blows Up with $J$</h2>
       <div class="content" style="gap: 22px;">
         <div class="fig-frame">
@@ -975,7 +1005,7 @@
     <!-- SLIDE 11: LIMITATIONS 1/2 - TEXT SPECIFICITY (EXP 2A1)       -->
     <!-- ============================================================ -->
     <section class="slide" data-title="Limitation: Text Specificity">
-      <div class="kicker warn"><span class="dot"></span>09 · Empirical Limitations (Our Stress Tests, 1/2)</div>
+      <div class="kicker warn"><span class="dot"></span>10 · Empirical Limitations (Our Stress Tests, 1/2)</div>
       <h2>$\sigma_t^2$ Tracks Web Complexity, <em>Not</em> Semantic Broadness</h2>
       <div class="content" style="gap: 22px;">
         <div class="fig-frame">
@@ -992,7 +1022,7 @@
     <!-- SLIDE 12: LIMITATIONS 2/2 - VISUAL DEGRADATION (EXP 2B)      -->
     <!-- ============================================================ -->
     <section class="slide" data-title="Limitation: OOD Overconfidence">
-      <div class="kicker warn"><span class="dot"></span>09 · Empirical Limitations (Our Stress Tests, 2/2)</div>
+      <div class="kicker warn"><span class="dot"></span>10 · Empirical Limitations (Our Stress Tests, 2/2)</div>
       <h2>Corrupted Images Make $\sigma_v^2$ Go <em>Down</em>, Not Up</h2>
       <div class="content" style="gap: 22px;">
         <div class="fig-frame">
@@ -1009,7 +1039,7 @@
     <!-- SLIDE 13: RESEARCH GAP - VARIANCE BIAS & SCALE MISMATCH      -->
     <!-- ============================================================ -->
     <section class="slide" data-title="Retrieval-Time Gap">
-      <div class="kicker warn"><span class="dot"></span>10 · Retrieval-Time Gap</div>
+      <div class="kicker warn"><span class="dot"></span>11 · Retrieval-Time Gap</div>
       <h2>$\sigma^2$ Barely Affects Retrieval Ranking at Inference</h2>
       <div class="content grid-2-wide">
         <div class="fig-frame">
@@ -1035,7 +1065,7 @@
     <!-- ============================================================ -->
     <section class="slide title-slide" data-title="Takeaways & Q&A">
       <div class="title-inner">
-        <div class="kicker"><span class="dot"></span>11 · Summary</div>
+        <div class="kicker"><span class="dot"></span>12 · Summary</div>
         <h2>Key Takeaways</h2>
         <div class="grid-3" style="margin-top: 28px;">
           <div class="card mint">
