@@ -643,21 +643,38 @@
     }
 
     /* Print to PDF */
+    @page {
+      size: 16in 9in;
+      margin: 0;
+    }
+
     @media print {
-      body {
+      html, body {
+        width: 16in;
+        height: auto;
         overflow: visible;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
       }
       .deck {
-        width: 100%;
+        width: 16in;
         height: auto;
         overflow: visible;
       }
       .slide {
         position: relative;
+        inset: auto;
+        width: 16in;
+        height: 9in;
         opacity: 1 !important;
         transform: none !important;
         page-break-after: always;
-        height: 100vh;
+        break-after: page;
+        overflow: hidden;
+      }
+      .slide:last-of-type {
+        page-break-after: auto;
+        break-after: auto;
       }
       .chrome {
         display: none;
@@ -835,7 +852,7 @@
         </div>
 
         <ul class="clean" style="max-width: 980px; margin: 0 auto;">
-          <li><strong>Two knobs for each input itself:</strong> $\mu$ is where the representation sits; $\sigma^2$ is its <strong>variance</strong> (the inherent uncertainty, ambiguity, higher variance means the input is generic, possibly many matches).</li>
+          <li><strong>Two knobs for each input itself:</strong> $\mu$ is where the representation sits; $\sigma^2$ is its <strong>variance</strong> (inherent ambiguity; higher variance suggests a more generic input with possibly many matches).</li>
         </ul>
       </div>
     </section>
@@ -933,7 +950,7 @@
             <span class="tag warn">Gap B · False Negatives</span>
             <h3>Misleading Training Signals</h3>
             <p>
-              COCO has <strong>8.47× more valid matches</strong>
+              COCO has <strong>8.47× more positive images per caption</strong>
               than labeled.
               Unlabeled positives are treated as negatives,
               weakening learning.
@@ -1047,7 +1064,7 @@
           </div>
 
           <ul class="clean">
-            <li><strong>No Monte Carlo needed:</strong> One exact matrix multiply instead of $J^2$ random pairs (<strong>33% faster training</strong> and <strong>FAISS-ready</strong>).</li>
+            <li><strong>No Monte Carlo needed:</strong> One exact matrix multiply instead of $J^2$ random pairs (<strong>25% faster training</strong>, since PCME takes 33% more time, and <strong>FAISS-ready</strong>).</li>
             <li><strong>Behaves like uncertainty:</strong> To pull a certain pair closer, the model must shrink both $\sigma_v^2$ and $\sigma_t^2$.</li>
             <li><strong>Why not Wasserstein-2?</strong> $W_2^2$ uses $\|\sigma_v - \sigma_t\|_2^2$, which only asks variances to be <em>equal</em>, never <em>small</em>.</li>
           </ul>
@@ -1144,29 +1161,38 @@
     <section class="slide" data-title="4. Paper Benchmarks">
       <div class="kicker"><span class="dot"></span>04 · Paper Results</div>
       <h2>Where PCME++ Shines: Big Backbones &amp; Noisy Data</h2>
-      <div class="content grid-2">
+      <div class="content" style="gap: 20px;">
+        <div class="card mint" style="padding: 13px 22px; display: flex; flex-direction: column; gap: 6px; text-align: center;">
+          <div style="font-size: clamp(12.5px, 0.98vw, 15px); color: var(--ink);">
+            <strong>Benchmarks:</strong> MS-COCO (5K) &nbsp;·&nbsp; CxC &nbsp;·&nbsp; ECCV Caption <span style="color: var(--ink-muted); font-weight: 400;">(same 5K images / 25K captions, different positive labels)</span>
+          </div>
+          <div style="font-size: clamp(12px, 0.92vw, 14px); color: var(--ink-muted);">
+            <strong style="color: var(--mint-700);">Why add CxC &amp; ECCV?</strong> MS-COCO labels are sparse (R@1 misleads) -> <strong>CxC</strong> adds text-similarity positives; <strong>ECCV Caption</strong> adds human-verified missing positives (reliable mAP@R, R-P).
+          </div>
+        </div>
+        <div class="grid-2">
         <div class="card">
           <h3>Scaling to ViT-L/14 (COCO RSUM $\uparrow$)</h3>
           <p style="font-size: 0.9em; margin-bottom: 18px;">Deterministic methods drop on ViT-L/14 by overfitting FNs; PCME++ keeps improving.</p>
           <div class="bar-group">
             <div class="bar-row">
               <strong>PCME++</strong>
-              <div class="bar-track"><div class="bar-fill" style="width: 96%;"></div></div>
+              <div class="bar-track"><div class="bar-fill" style="width: 92.5%;"></div></div>
               <strong style="color: var(--mint-600);">554.7</strong>
             </div>
             <div class="bar-row">
               <span>PCME</span>
-              <div class="bar-track"><div class="bar-fill muted" style="width: 93%;"></div></div>
+              <div class="bar-track"><div class="bar-fill muted" style="width: 91.7%;"></div></div>
               <span>550.4</span>
             </div>
             <div class="bar-row">
               <span>InfoNCE</span>
-              <div class="bar-track"><div class="bar-fill muted" style="width: 78%;"></div></div>
+              <div class="bar-track"><div class="bar-fill muted" style="width: 86.8%;"></div></div>
               <span>520.6</span>
             </div>
             <div class="bar-row">
               <span style="color: var(--coral);">VSE$\infty$ (HNM)</span>
-              <div class="bar-track"><div class="bar-fill warn" style="width: 48%;"></div></div>
+              <div class="bar-track"><div class="bar-fill warn" style="width: 70.7%;"></div></div>
               <strong style="color: var(--coral);">424.3</strong>
             </div>
           </div>
@@ -1178,26 +1204,28 @@
           <div class="bar-group">
             <div class="bar-row">
               <strong>PCME++</strong>
-              <div class="bar-track"><div class="bar-fill" style="width: 92%;"></div></div>
+              <div class="bar-track"><div class="bar-fill" style="width: 85.2%;"></div></div>
               <strong style="color: var(--mint-600);">511.0</strong>
             </div>
             <div class="bar-row">
-              <span>NCR (noise)</span>
-              <div class="bar-track"><div class="bar-fill muted" style="width: 90%;"></div></div>
+              <span>NCR$^\dagger$ (noise)</span>
+              <div class="bar-track"><div class="bar-fill muted" style="width: 84.8%;"></div></div>
               <span>508.5</span>
             </div>
             <div class="bar-row">
               <span>InfoNCE</span>
-              <div class="bar-track"><div class="bar-fill muted" style="width: 85%;"></div></div>
+              <div class="bar-track"><div class="bar-fill muted" style="width: 83.3%;"></div></div>
               <span>499.5</span>
             </div>
             <div class="bar-row">
               <span style="color: var(--coral);">VSE$\infty$ (HNM)</span>
-              <div class="bar-track"><div class="bar-fill warn" style="width: 44%;"></div></div>
+              <div class="bar-track"><div class="bar-fill warn" style="width: 65.7%;"></div></div>
               <strong style="color: var(--coral);">394.1</strong>
             </div>
           </div>
         </div>
+        </div>
+        <p class="footnote" style="text-align: center; margin-top: -6px;">Bars scaled proportionally from 0 to 600. $^\dagger$NCR uses its released weights (different backbone); DECL reports 513.5 RSUM (no released weights or EC metrics).</p>
       </div>
     </section>
 
@@ -1233,12 +1261,12 @@
     <!-- PART 4 · SLIDE 13: OUR EXP 2 (STRENGTH) - PROMPT FILTERING   -->
     <!-- ============================================================ -->
     <section class="slide" data-title="4. Exp 2: Prompt Ranking">
-      <div class="kicker"><span class="dot"></span>04 · Our Experiment 2 (What Works)</div>
+      <div class="kicker"><span class="dot"></span>04 · Our Experiment 2 (What Works: Style &amp; Wording)</div>
       <h2>Pretrained $\sigma_t^2$ Flags Noisy CLIP Prompt Templates</h2>
       <div class="content" style="gap: 20px;">
         <div class="fig-frame">
           <img src="outputs/exp2/prompt_uncertainty.png" alt="CLIP 80-Prompt Uncertainty Ranking" />
-          <div class="fig-caption">Pretrained <code>HfPCMEPPModel</code> (ViT-B/16) ranking all 80 CLIP ImageNet prompts for "cat" (§3.5 replication).</div>
+          <div class="fig-caption">Fixed object (<code>"cat"</code>), varying style/wording across 80 CLIP prompts (§3.5 replication).</div>
         </div>
         <div class="grid-2" style="gap: 22px;">
           <div class="card mint" style="padding: 15px 22px;">
@@ -1252,10 +1280,10 @@
     </section>
 
     <!-- ============================================================ -->
-    <!-- PART 4 · SLIDE 14: OUR EXP 3A - GALLERY SCALING              -->
+    <!-- PART 4 · SLIDE 14: OUR EXP 3 - IR SCALABILITY                -->
     <!-- ============================================================ -->
-    <section class="slide" data-title="4. Exp 3a: Gallery Scaling">
-      <div class="kicker"><span class="dot"></span>04 · Our Experiment 3 (IR Scalability, 1/2)</div>
+    <section class="slide" data-title="4. Exp 3: IR Scalability">
+      <div class="kicker"><span class="dot"></span>04 · Our Experiment 3 (IR Scalability)</div>
       <h2>Closing Gap A: CSD + FAISS Scales with Gallery Size</h2>
       <div class="content" style="gap: 20px;">
         <div class="fig-frame">
@@ -1275,44 +1303,24 @@
             <div class="num">8$\times$</div>
             <div class="lbl">Lower gallery memory ($J = 8$)</div>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================================================ -->
-    <!-- PART 4 · SLIDE 15: OUR EXP 3B - MC SAMPLE SCALING            -->
-    <!-- ============================================================ -->
-    <section class="slide" data-title="4. Exp 3b: MC Sample Scaling">
-      <div class="kicker"><span class="dot"></span>04 · Our Experiment 3 (IR Scalability, 2/2)</div>
-      <h2>CSD Cost Stays Constant as PCME Blows Up with $J$</h2>
-      <div class="content" style="gap: 20px;">
-        <div class="fig-frame">
-          <img src="outputs/exp3/scalability_mc_samples.png" alt="MC Sample Scaling and FAISS Fidelity" />
-          <div class="fig-caption">PCME $O(J^2)$ blowup vs. constant $O(1)$ CSD ($N = 5\text{K}$).</div>
-        </div>
-        <div class="stat-row" style="justify-content: center;">
-          <div class="stat-pill mint">
-            <div class="num">108$\times$</div>
-            <div class="lbl">Faster than PCME at $J = 16$</div>
-          </div>
           <div class="stat-pill">
-            <div class="num">$O(1)$</div>
-            <div class="lbl">CSD cost in number of MC samples $J$</div>
+            <div class="num">108$\times$</div>
+            <div class="lbl">Faster than PCME at $J = 16$ ($5\text{K}$)</div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ============================================================ -->
-    <!-- PART 4 · SLIDE 16: LIMITATION 1 (CALLBACK TO SLIDE 5!)       -->
+    <!-- PART 4 · SLIDE 15: LIMITATION 1 (CALLBACK TO SLIDES 4-5!)    -->
     <!-- ============================================================ -->
     <section class="slide" data-title="4. Limitation: Text Specificity">
-      <div class="kicker warn"><span class="dot"></span>04 · Empirical Limitation 1 (Callback to Slide 5)</div>
+      <div class="kicker warn"><span class="dot"></span>04 · Empirical Limitation 1 (Semantic Broadness vs. Detail)</div>
       <h2>$\sigma_t^2$ Tracks Web Complexity, <em>Not</em> Semantic Broadness</h2>
       <div class="content" style="gap: 20px;">
         <div class="fig-frame">
           <img src="outputs/exp2/text_specificity.png" alt="Specific vs Generic Caption Uncertainty" />
-          <div class="fig-caption">Testing our Slide 5 hypothesis: Generic &gt; Specific in only <strong>1 / 8</strong> caption pairs!</div>
+          <div class="fig-caption">Same scene, varying detail/broadness (callback to Slides 4-5): generic &gt; specific in only <strong>1 / 8</strong> pairs.</div>
         </div>
         <div class="card warn" style="padding: 16px 24px;">
           <p><strong>Why?</strong> Longer multi-attribute captions combine rarer, overlapping web concepts, yielding slightly higher $\sigma_t^2$ ($0.0725$) than short generic phrases ($0.0703$).</p>
@@ -1321,7 +1329,7 @@
     </section>
 
     <!-- ============================================================ -->
-    <!-- PART 4 · SLIDE 17: LIMITATION 2 - OOD OVERCONFIDENCE         -->
+    <!-- PART 4 · SLIDE 16: LIMITATION 2 - OOD OVERCONFIDENCE         -->
     <!-- ============================================================ -->
     <section class="slide" data-title="4. Limitation: OOD Overconfidence">
       <div class="kicker warn"><span class="dot"></span>04 · Empirical Limitation 2</div>
@@ -1338,32 +1346,121 @@
     </section>
 
     <!-- ============================================================ -->
-    <!-- PART 4 · SLIDE 18: RETRIEVAL-TIME GAP                        -->
+    <!-- PART 4 · SLIDE 17: GAP 1 - SCALE MISMATCH AT INFERENCE       -->
     <!-- ============================================================ -->
-    <section class="slide" data-title="4. Retrieval-Time Gap">
-      <div class="kicker warn"><span class="dot"></span>04 · Identified Gap (Inference Time)</div>
-      <h2>$\sigma^2$ Barely Affects Retrieval Ranking at Inference</h2>
+    <section class="slide" data-title="4. Gap 1: Scale Mismatch">
+      <div class="kicker warn"><span class="dot"></span>04 · Identified Gap 1 (Inference Time)</div>
+      <h2>Gap 1: $\sigma^2$ Is Too Small to Change Retrieval Rankings</h2>
       <div class="content grid-2-wide">
         <div class="fig-frame">
           <img src="outputs/exp2/selective_retrieval.png" alt="Selective Retrieval and CSD vs Mean-Only" />
-          <div class="fig-caption">40 COCO pairs: Rejecting top 20% uncertain queries boosts R@1 ($72.5\% \to 81.3\%$), yet CSD and Mean-only curves overlap completely.</div>
+          <div class="fig-caption">40 COCO pairs: Rejecting top 20% uncertain queries boosts R@1 ($72.5\% \to 81.25\%$), yet CSD and Mean-only curves overlap completely.</div>
         </div>
 
         <div style="display: flex; flex-direction: column; gap: 18px;">
-          <div class="formula-box warn compact-col">
-            $$d(v,t) = \|\mu_v - \mu_t\|_2^2 + \underbrace{\|\sigma_v^2\|_1}_{\text{const for } v} + \|\sigma_t^2\|_1$$
+          <div class="stat-row">
+            <div class="stat-pill warn">
+              <div class="num">31$\times$</div>
+              <div class="lbl">$\text{std}(\sigma_v^2)$ smaller than $\text{std}(\mu\text{-dist})$</div>
+            </div>
+            <div class="stat-pill warn">
+              <div class="num">193$\times$</div>
+              <div class="lbl">$\text{std}(\sigma_t^2)$ smaller than $\text{std}(\mu\text{-dist})$</div>
+            </div>
           </div>
           <ul class="clean warn">
-            <li><strong>No cross-modal $\sigma$ interaction:</strong> For a fixed query $v$, CSD only adds a flat gallery penalty $+\|\sigma_t^2\|_1$.</li>
-            <li><strong>Scale mismatch:</strong> $\text{std}(\|\sigma^2\|_1)$ is <strong>$31\times\text{–}193\times$ smaller</strong> than $\text{std}(\|\mu_v - \mu_t\|_2^2)$.</li>
-            <li><strong>Result:</strong> <strong>0.0% Top-1 rank difference</strong> vs. Mean-only (mirrors paper Table C.7: $40.2$ vs $40.2$ mAP@R).</li>
+            <li><strong>Scale mismatch:</strong> $\text{std}(\|\mu_v - \mu_t\|_2^2) = 0.2562$ completely dwarfs $\text{std}(\|\sigma_v^2\|_1) = 0.0083$ and $\text{std}(\|\sigma_t^2\|_1) = 0.0013$.</li>
+            <li><strong>Result:</strong> <strong>0.0% Top-1 rank difference</strong> vs. Mean-only (mirrors paper Table C.7: $40.2$ vs. $40.2$ mAP@R).</li>
           </ul>
         </div>
       </div>
     </section>
 
     <!-- ============================================================ -->
-    <!-- SLIDE 19: SUMMARY & Q&A                                      -->
+    <!-- PART 4 · SLIDE 18: GAP 2 - NO CROSS-INPUT σ INTERACTION      -->
+    <!-- ============================================================ -->
+    <section class="slide" data-title="4. Gap 2: No Cross-Input Interaction">
+      <div class="kicker warn"><span class="dot"></span>04 · Identified Gap 2 (Formulation)</div>
+      <h2>Gap 2: CSD Has No Cross-Input Uncertainty Interaction</h2>
+      <div class="content" style="gap: 22px;">
+        <div class="formula-box warn">
+          $$d(v,t) = \|\mu_v - \mu_t\|_2^2 + \underbrace{\|\sigma_v^2\|_1}_{\text{constant for query } v} + \|\sigma_t^2\|_1$$
+        </div>
+
+        <div class="grid-2">
+          <div class="card" style="padding: 22px;">
+            <svg viewBox="0 0 410 172" width="100%" height="auto" aria-label="Query-independent gallery penalty in CSD">
+              <!-- Specific query -->
+              <circle cx="52" cy="46" r="14" fill="rgba(13,148,112,0.18)" stroke="#0D9470" stroke-width="1.8"/>
+              <circle cx="52" cy="46" r="4" fill="#0D9470"/>
+              <foreignObject x="80" y="31" width="150" height="30"><div xmlns="http://www.w3.org/1999/xhtml" class="svgm" style="font-size:12px;justify-content:flex-start;color:#0F2620">Specific query (small&nbsp;$\sigma_v^2$)</div></foreignObject>
+              <line x1="238" y1="46" x2="274" y2="46" stroke="#DF5645" stroke-width="2"/>
+              <polygon points="274,41 284,46 274,51" fill="#DF5645"/>
+              <rect x="288" y="28" width="110" height="36" rx="9" fill="#FEF2F0" stroke="#F7CAC4" stroke-width="1.5"/>
+              <foreignObject x="288" y="28" width="110" height="36"><div xmlns="http://www.w3.org/1999/xhtml" class="svgm" style="font-size:12px;color:#DF5645">penalty&nbsp;$+\|\sigma_t^2\|_1$</div></foreignObject>
+
+              <line x1="16" y1="86" x2="394" y2="86" stroke="#E0F0E9" stroke-width="1.5"/>
+
+              <!-- Broad query -->
+              <circle cx="52" cy="128" r="28" fill="rgba(20,184,138,0.14)" stroke="#14B88A" stroke-width="1.8" stroke-dasharray="4 3"/>
+              <circle cx="52" cy="128" r="4" fill="#0D9470"/>
+              <foreignObject x="86" y="113" width="146" height="30"><div xmlns="http://www.w3.org/1999/xhtml" class="svgm" style="font-size:12px;justify-content:flex-start;color:#0F2620">Broad query (large&nbsp;$\sigma_v^2$)</div></foreignObject>
+              <line x1="238" y1="128" x2="274" y2="128" stroke="#DF5645" stroke-width="2"/>
+              <polygon points="274,123 284,128 274,133" fill="#DF5645"/>
+              <rect x="288" y="110" width="110" height="36" rx="9" fill="#FEF2F0" stroke="#F7CAC4" stroke-width="1.5"/>
+              <foreignObject x="288" y="110" width="110" height="36"><div xmlns="http://www.w3.org/1999/xhtml" class="svgm" style="font-size:12px;color:#DF5645">same&nbsp;$+\|\sigma_t^2\|_1$</div></foreignObject>
+            </svg>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 16px;">
+            <ul class="clean warn">
+              <li><strong>Purely additive, zero coupling:</strong> For a fixed query $v$, $\|\sigma_v^2\|_1$ cancels out of the ranking. Broad and specific queries penalize every gallery item $t$ <em>identically</em>.</li>
+              <li><strong>Always suppresses high-$\sigma_t^2$ items:</strong> Even when the query itself is ambiguous and a broad gallery item is a valid match.</li>
+            </ul>
+            <div class="card mint" style="padding: 14px 20px;">
+              <p><strong>Open direction:</strong> Query-aware scoring where $\sigma_v^2$ and $\sigma_t^2$ interact (e.g., scaling the gallery penalty by query certainty).</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- PART 4 · SLIDE 19: PROPOSED IMPROVEMENT - QACD               -->
+    <!-- ============================================================ -->
+    <section class="slide" data-title="4. Proposed Improvement">
+      <div class="kicker"><span class="dot"></span>04 · Proposed Improvement</div>
+      <h2>Query-Aware Calibrated Ranking Score (QACD)</h2>
+      <div class="content" style="gap: 22px;">
+        <div class="formula-box">
+          $$s_{\text{QACD}}(v, t) = \|\mu_v - \mu_t\|_2^2 + \underbrace{\gamma}_{\text{fixes Gap 1}} \cdot \underbrace{c_v}_{\text{fixes Gap 2}} \cdot \tilde{u}_t$$
+        </div>
+
+        <p style="text-align: center; max-width: 980px; margin: 0 auto;">
+          Standardize uncertainty $\tilde{u} = \dfrac{\|\sigma^2\|_1 - \bar{u}}{s}$ and define query certainty $c_v = \text{sigmoid}(-\tau \tilde{u}_v) \in (0, 1)$.
+        </p>
+
+        <div class="grid-2">
+          <div class="card mint">
+            <span class="tag">Specific Query · $c_v$ high</span>
+            <h3>Prefer Precise Gallery Matches</h3>
+            <p>A confident query keeps the penalty active, down-ranking broad or noisy gallery items with high $\tilde{u}_t$.</p>
+          </div>
+          <div class="card">
+            <span class="tag">Broad Query · $c_v$ low</span>
+            <h3>Relax the Gallery Penalty</h3>
+            <p>An ambiguous query shrinks $c_v$, so plausible broad gallery items are <strong>not</strong> unfairly suppressed.</p>
+          </div>
+        </div>
+
+        <div class="card mint" style="padding: 13px 22px; text-align: center;">
+          <p style="font-size: clamp(13.5px, 1.05vw, 16px);"><strong>Still 100% FAISS-compatible:</strong> Stage 1 searches $\mu$; Stage 2 re-ranks with just 2 scalars ($c_v, \tilde{u}_t$). Lower score = closer match (can be negative, which preserves top-$K$ order).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- SLIDE 20: SUMMARY & Q&A                                      -->
     <!-- ============================================================ -->
     <section class="slide title-slide" data-title="Takeaways & Q&A">
       <div class="title-inner">
@@ -1381,9 +1478,9 @@
             <p>Flags noisy web prompts well, but tracks web complexity (not broadness) and shows <strong>OOD overconfidence</strong>.</p>
           </div>
           <div class="card">
-            <div class="kicker warn" style="margin-bottom: 6px;">03 · Open Gap</div>
-            <h3>Passive $\sigma^2$ at Inference</h3>
-            <p>Scale mismatch leaves CSD ranking <strong>0.0%</strong> different from Mean-only; query-aware $\sigma$ scoring is an open direction.</p>
+            <div class="kicker" style="margin-bottom: 6px;">03 · Gaps &amp; Fix</div>
+            <h3>Query-Aware Scoring</h3>
+            <p>Scale mismatch &amp; uncoupled $\sigma^2$ keep CSD passive; <strong>QACD</strong> restores query-gallery $\sigma$ interaction with zero ANN cost.</p>
           </div>
         </div>
 
@@ -1397,7 +1494,7 @@
     <footer class="chrome">
       <div id="slide-label">PCME++ · ICLR 2024</div>
       <div class="nav-controls">
-        <span id="counter" style="margin-right: 8px; font-weight: 600;">01 / 19</span>
+        <span id="counter" style="margin-right: 8px; font-weight: 600;">01 / 20</span>
         <button class="nav-btn" id="btn-prev" title="Previous (←)">‹</button>
         <button class="nav-btn" id="btn-next" title="Next (→)">›</button>
         <button class="nav-btn" id="btn-overview" title="Overview (O)">⊞</button>
