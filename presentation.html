@@ -69,14 +69,14 @@
     .slide {
       position: absolute;
       inset: 0;
-      padding: clamp(36px, 5.2vh, 68px) clamp(48px, 6.5vw, 110px) clamp(58px, 7vh, 80px);
+      padding: clamp(32px, 4.8vh, 64px) clamp(44px, 6.2vw, 108px) clamp(56px, 6.8vh, 78px);
       display: flex;
       flex-direction: column;
       background: var(--bg-slide);
       opacity: 0;
       pointer-events: none;
       transform: translateX(28px);
-      transition: opacity 0.3s ease, transform 0.3s ease;
+      transition: opacity 0.28s ease, transform 0.28s ease;
     }
 
     .slide.active {
@@ -98,7 +98,7 @@
       width: 440px;
       height: 440px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(20, 184, 138, 0.09) 0%, rgba(255, 255, 255, 0) 70%);
+      background: radial-gradient(circle, rgba(20, 184, 138, 0.085) 0%, rgba(255, 255, 255, 0) 70%);
       pointer-events: none;
     }
 
@@ -107,12 +107,12 @@
       display: inline-flex;
       align-items: center;
       gap: 9px;
-      font-size: clamp(12px, 1vw, 14px);
+      font-size: clamp(12px, 0.95vw, 14px);
       font-weight: 700;
       letter-spacing: 0.10em;
       text-transform: uppercase;
       color: var(--mint-600);
-      margin-bottom: 10px;
+      margin-bottom: 9px;
     }
 
     .kicker.warn {
@@ -127,7 +127,7 @@
     }
 
     h1 {
-      font-size: clamp(38px, 4.4vw, 64px);
+      font-size: clamp(38px, 4.3vw, 62px);
       font-weight: 800;
       line-height: 1.10;
       letter-spacing: -0.028em;
@@ -135,23 +135,23 @@
     }
 
     h2 {
-      font-size: clamp(26px, 2.7vw, 42px);
+      font-size: clamp(25px, 2.6vw, 40px);
       font-weight: 700;
       line-height: 1.18;
       letter-spacing: -0.02em;
       color: var(--ink);
-      margin-bottom: clamp(18px, 2.6vh, 32px);
+      margin-bottom: clamp(14px, 2.2vh, 26px);
     }
 
     h3 {
-      font-size: clamp(17px, 1.35vw, 22px);
+      font-size: clamp(16px, 1.3vw, 21px);
       font-weight: 700;
       color: var(--ink);
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     p, li {
-      font-size: clamp(15px, 1.25vw, 20px);
+      font-size: clamp(14.5px, 1.2vw, 19px);
       line-height: 1.55;
       color: var(--ink-muted);
     }
@@ -161,9 +161,16 @@
       font-weight: 600;
     }
 
+    .footnote {
+      font-size: clamp(11.5px, 0.88vw, 13px);
+      color: var(--ink-muted);
+      opacity: 0.85;
+      margin-top: 8px;
+    }
+
     .katex {
       color: var(--ink);
-      font-size: 1.1em;
+      font-size: 1.06em;
     }
 
     .formula-box {
@@ -171,13 +178,10 @@
       border: 1.5px solid var(--mint-200);
       border-left: 5px solid var(--mint-500);
       border-radius: 14px;
-      padding: clamp(14px, 2vh, 22px) clamp(20px, 2.4vw, 32px);
+      padding: clamp(12px, 1.8vh, 20px) clamp(18px, 2.2vw, 30px);
       text-align: center;
       box-shadow: var(--shadow-sm);
-    }
-
-    .formula-box {
-      font-size: clamp(22px, 2.2vw, 36px);
+      font-size: clamp(19px, 1.9vw, 30px);
     }
 
     .formula-box .katex-display {
@@ -189,18 +193,15 @@
     }
 
     .formula-box.compact-col {
-      font-size: clamp(17px, 1.55vw, 26px);
-      padding-left: clamp(12px, 1.4vw, 20px);
-      padding-right: clamp(12px, 1.4vw, 20px);
+      font-size: clamp(16px, 1.45vw, 23px);
+      padding-left: clamp(12px, 1.4vw, 18px);
+      padding-right: clamp(12px, 1.4vw, 18px);
     }
 
-    .formula-inline-box {
-      font-size: clamp(17px, 1.6vw, 26px);
-      color: var(--ink);
-    }
-
-    .formula-inline-box .katex-display {
-      margin: 0.5em 0;
+    .formula-box.warn {
+      background: var(--coral-soft);
+      border-color: var(--coral-border);
+      border-left-color: var(--coral);
     }
 
     /* LaTeX inside SVG diagrams (via foreignObject) */
@@ -212,21 +213,16 @@
       height: 100%;
       font-size: 13px;
       font-weight: 700;
-      line-height: 1;
+      line-height: 1.1;
       color: #0F2620;
       white-space: nowrap;
       font-family: "Inter", sans-serif;
+      text-align: center;
     }
 
     .svgm .katex,
     .stat-pill .num .katex {
       color: inherit;
-    }
-
-    .formula-box.warn {
-      background: var(--coral-soft);
-      border-color: var(--coral-border);
-      border-left-color: var(--coral);
     }
 
     /* Layout helpers */
@@ -244,28 +240,28 @@
     .grid-2 {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: clamp(24px, 3vw, 48px);
+      gap: clamp(22px, 2.8vw, 44px);
       align-items: center;
     }
 
     .grid-2-wide {
       display: grid;
-      grid-template-columns: 1.28fr 0.72fr;
-      gap: clamp(24px, 3vw, 44px);
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: clamp(22px, 2.8vw, 42px);
       align-items: center;
     }
 
     .grid-3 {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: clamp(18px, 2.2vw, 30px);
+      gap: clamp(16px, 2vw, 28px);
     }
 
     .card {
       background: var(--surface);
       border: 1.5px solid var(--border);
       border-radius: var(--radius);
-      padding: clamp(20px, 2.4vh, 30px) clamp(22px, 2.4vw, 32px);
+      padding: clamp(18px, 2.2vh, 28px) clamp(20px, 2.2vw, 30px);
       box-shadow: var(--shadow-sm);
     }
 
@@ -281,7 +277,7 @@
 
     .stat-row {
       display: flex;
-      gap: clamp(14px, 1.6vw, 24px);
+      gap: clamp(12px, 1.5vw, 22px);
       flex-wrap: wrap;
     }
 
@@ -289,8 +285,8 @@
       background: var(--surface);
       border: 1.5px solid var(--border);
       border-radius: 14px;
-      padding: clamp(12px, 1.6vh, 18px) clamp(18px, 2vw, 26px);
-      min-width: 170px;
+      padding: clamp(11px, 1.4vh, 16px) clamp(16px, 1.8vw, 24px);
+      min-width: 165px;
       box-shadow: var(--shadow-sm);
     }
 
@@ -299,8 +295,13 @@
       border-color: var(--mint-200);
     }
 
+    .stat-pill.warn {
+      background: var(--coral-soft);
+      border-color: var(--coral-border);
+    }
+
     .stat-pill .num {
-      font-size: clamp(26px, 2.5vw, 38px);
+      font-size: clamp(24px, 2.3vw, 36px);
       font-weight: 800;
       letter-spacing: -0.02em;
       color: var(--mint-600);
@@ -312,16 +313,16 @@
     }
 
     .stat-pill .lbl {
-      font-size: clamp(12px, 0.95vw, 14px);
+      font-size: clamp(12px, 0.92vw, 13.5px);
       color: var(--ink-muted);
-      margin-top: 5px;
+      margin-top: 4px;
     }
 
     ul.clean {
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: clamp(12px, 1.6vh, 18px);
+      gap: clamp(10px, 1.5vh, 16px);
     }
 
     ul.clean li {
@@ -344,12 +345,31 @@
       background: var(--coral);
     }
 
+    /* Callout badge */
+    .tag {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--mint-100);
+      color: var(--mint-700);
+      margin-bottom: 10px;
+    }
+
+    .tag.warn {
+      background: #FADAD5;
+      color: #B43728;
+    }
+
     /* Figures */
     .fig-frame {
       background: #FFFFFF;
       border: 1.5px solid var(--border);
       border-radius: 16px;
-      padding: clamp(10px, 1.4vh, 16px);
+      padding: clamp(10px, 1.3vh, 15px);
       box-shadow: var(--shadow-sm);
       display: flex;
       flex-direction: column;
@@ -360,19 +380,15 @@
 
     .fig-frame img {
       max-width: 100%;
-      max-height: 50vh;
+      max-height: 52vh;
       object-fit: contain;
       display: block;
     }
 
-    .fig-frame.compact img {
-      max-height: 39vh;
-    }
-
     .fig-caption {
-      font-size: clamp(12px, 0.95vw, 14px);
+      font-size: clamp(12px, 0.92vw, 13.5px);
       color: var(--ink-muted);
-      margin-top: 10px;
+      margin-top: 9px;
       text-align: center;
     }
 
@@ -380,15 +396,15 @@
     .bar-group {
       display: flex;
       flex-direction: column;
-      gap: 15px;
+      gap: 14px;
     }
 
     .bar-row {
       display: grid;
-      grid-template-columns: 125px 1fr 64px;
+      grid-template-columns: 128px 1fr 62px;
       align-items: center;
-      gap: 14px;
-      font-size: clamp(14px, 1.1vw, 17px);
+      gap: 12px;
+      font-size: clamp(13.5px, 1.05vw, 16px);
     }
 
     .bar-track {
@@ -410,6 +426,52 @@
 
     .bar-fill.warn {
       background: var(--coral);
+    }
+
+    /* Pairwise label matrix (Slide 10) */
+    .mtx {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      max-width: 240px;
+      margin: 14px auto 8px;
+    }
+
+    .mtx div {
+      aspect-ratio: 1;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 700;
+      border: 1.5px solid var(--border);
+      background: #F9FCFB;
+      color: var(--ink-muted);
+    }
+
+    .mtx div.pos {
+      background: var(--mint-500);
+      border-color: var(--mint-600);
+      color: #FFFFFF;
+    }
+
+    .mtx div.fn {
+      background: var(--coral-soft);
+      border-color: var(--coral-border);
+      color: var(--coral);
+    }
+
+    .mtx div.pp {
+      background: var(--mint-100);
+      border-color: var(--mint-500);
+      color: var(--mint-700);
+    }
+
+    .mtx div.soft {
+      background: var(--mint-50);
+      border-color: var(--mint-500);
+      color: var(--mint-700);
     }
 
     /* Title slide specifics */
@@ -436,27 +498,52 @@
       font-weight: 700;
       padding: 7px 16px;
       border-radius: 999px;
-      margin-bottom: 26px;
+      margin-bottom: 24px;
     }
 
     .title-sub {
-      font-size: clamp(18px, 1.6vw, 24px);
+      font-size: clamp(18px, 1.55vw, 23px);
       color: var(--ink-muted);
       max-width: 820px;
-      margin-top: 22px;
+      margin-top: 20px;
       line-height: 1.5;
     }
 
     .title-meta {
-      margin-top: 48px;
+      margin-top: 44px;
       display: flex;
-      gap: 40px;
+      gap: 36px;
       flex-wrap: wrap;
-      font-size: clamp(14px, 1.1vw, 16px);
+      font-size: clamp(14px, 1.05vw, 16px);
       color: var(--ink-muted);
       border-top: 1.5px solid var(--border);
-      padding-top: 22px;
-      max-width: 820px;
+      padding-top: 20px;
+      max-width: 860px;
+    }
+
+    /* Roadmap strip on title */
+    .roadmap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 28px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--mint-700);
+    }
+
+    .roadmap span {
+      background: var(--mint-50);
+      border: 1px solid var(--mint-200);
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    .roadmap i {
+      font-style: normal;
+      color: var(--ink-muted);
+      opacity: 0.6;
     }
 
     /* Bottom chrome */
@@ -465,14 +552,14 @@
       left: 0;
       right: 0;
       bottom: 0;
-      height: 48px;
+      height: 46px;
       padding: 0 clamp(24px, 4vw, 60px);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 13px;
+      font-size: 12.5px;
       color: var(--ink-muted);
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.94);
       border-top: 1px solid #F0F7F4;
       z-index: 10;
     }
@@ -524,8 +611,8 @@
       padding: 28px;
       background: transparent;
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
-      gap: 22px;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 20px;
       overflow: visible;
     }
 
@@ -538,7 +625,7 @@
       border-radius: 14px;
       background: #FFFFFF;
       border: 2px solid var(--border);
-      padding: 22px 26px;
+      padding: 20px 24px;
       cursor: pointer;
       overflow: hidden;
     }
@@ -548,7 +635,7 @@
     }
 
     body.overview .slide * {
-      font-size: 58% !important;
+      font-size: 54% !important;
     }
 
     body.overview .chrome {
@@ -589,263 +676,478 @@
         <span class="title-badge">ICLR 2024 · Information Retrieval Seminar</span>
         <h1>PCME++: Improved Probabilistic<br />Image-Text Representations</h1>
         <p class="title-sub">
-          Modeling cross-modal ambiguity with a closed-form probabilistic distance,
-          paired with empirical stress tests, scalability benchmarks, and retrieval-time analysis.
+          From ambiguous image-text pairs to scalable probabilistic retrieval,
+          and what our stress tests reveal about what the model actually learns.
         </p>
+        <div class="roadmap">
+          <span>1. Problem &amp; Prior Work</span><i>-></i>
+          <span>2. Probabilistic Idea &amp; Gap</span><i>-></i>
+          <span>3. PCME++ Method</span><i>-></i>
+          <span>4. Experiments &amp; Critique</span>
+        </div>
         <div class="title-meta">
-          <div>Dang Dinh Trung - Bui Nguyen Duc Trong - Bui Cong Vinh - Pham Huu Nam - Le Quoc Vi</div>
-          <!-- <div><strong>Paper:</strong> Sanghyuk Chun (NAVER AI Lab)</div> -->
-          <!-- <div><strong>Codebase:</strong> naver-ai/pcmepp</div>
-          <div><strong>Duration:</strong> ~15 Minutes</div> -->
+          <div>Dang Dinh Trung · Bui Nguyen Duc Trong · Bui Cong Vinh · Pham Huu Nam · Le Quoc Vi</div>
         </div>
       </div>
     </section>
 
     <!-- ============================================================ -->
-    <!-- SLIDE 2: MOTIVATION - AMBIGUITY & FALSE NEGATIVES            -->
+    <!-- PART 1 · SLIDE 2: THE PROBLEM                                -->
     <!-- ============================================================ -->
-    <section class="slide" data-title="Motivation">
-      <div class="kicker"><span class="dot"></span>01 · Motivation</div>
-      <h2>Image-Text Matching Is Inherently Ambiguous</h2>
+    <section class="slide" data-title="1. The Problem: Ambiguity">
+      <div class="kicker"><span class="dot"></span>01 · The Problem</div>
+      <h2>Image-Text Matching Is Many-to-Many, Not 1-to-1</h2>
       <div class="content grid-2">
-        <!-- Visual SVG: Many-to-Many + Sparse Annotation -->
-        <div class="card" style="padding: 28px;">
-          <svg viewBox="0 0 420 250" width="100%" height="auto" aria-label="Many-to-many false negatives diagram">
-            <rect x="16" y="20" width="110" height="52" rx="10" fill="#ECFBF4" stroke="#14B88A" stroke-width="1.8"/>
-            <foreignObject x="16" y="20" width="110" height="52"><div xmlns="http://www.w3.org/1999/xhtml" class="svgm">Image&nbsp;$v_1$</div></foreignObject>
-
-            <rect x="16" y="98" width="110" height="52" rx="10" fill="#ECFBF4" stroke="#14B88A" stroke-width="1.8"/>
-            <foreignObject x="16" y="98" width="110" height="52"><div xmlns="http://www.w3.org/1999/xhtml" class="svgm">Image&nbsp;$v_2$</div></foreignObject>
-
-            <rect x="16" y="176" width="110" height="52" rx="10" fill="#ECFBF4" stroke="#14B88A" stroke-width="1.8"/>
-            <foreignObject x="16" y="176" width="110" height="52"><div xmlns="http://www.w3.org/1999/xhtml" class="svgm">Image&nbsp;$v_3$</div></foreignObject>
-
-            <rect x="278" y="20" width="128" height="52" rx="10" fill="#FFFFFF" stroke="#A7EBD0" stroke-width="1.8"/>
-            <foreignObject x="278" y="28" width="128" height="20"><div xmlns="http://www.w3.org/1999/xhtml" class="svgm" style="font-size:12px">Caption&nbsp;$t_1$</div></foreignObject>
-            <text x="342" y="60" text-anchor="middle" font-size="10.5" fill="#516E66">"Snowboarder in air"</text>
-
-            <rect x="278" y="98" width="128" height="52" rx="10" fill="#FFFFFF" stroke="#A7EBD0" stroke-width="1.8"/>
-            <foreignObject x="278" y="106" width="128" height="20"><div xmlns="http://www.w3.org/1999/xhtml" class="svgm" style="font-size:12px">Caption&nbsp;$t_2$</div></foreignObject>
-            <text x="342" y="138" text-anchor="middle" font-size="10.5" fill="#516E66">"Person jumping snow"</text>
-
-            <rect x="278" y="176" width="128" height="52" rx="10" fill="#FFFFFF" stroke="#A7EBD0" stroke-width="1.8"/>
-            <foreignObject x="278" y="184" width="128" height="20"><div xmlns="http://www.w3.org/1999/xhtml" class="svgm" style="font-size:12px">Caption&nbsp;$t_3$</div></foreignObject>
-            <text x="342" y="216" text-anchor="middle" font-size="10.5" fill="#516E66">"Snowboarder stunt"</text>
-
-            <line x1="126" y1="46" x2="278" y2="46" stroke="#0D9470" stroke-width="2.6"/>
-            <line x1="126" y1="124" x2="278" y2="124" stroke="#0D9470" stroke-width="2.6"/>
-            <line x1="126" y1="202" x2="278" y2="202" stroke="#0D9470" stroke-width="2.6"/>
-
-            <line x1="126" y1="46" x2="278" y2="124" stroke="#DF5645" stroke-width="1.8" stroke-dasharray="5 4"/>
-            <line x1="126" y1="46" x2="278" y2="202" stroke="#DF5645" stroke-width="1.8" stroke-dasharray="5 4"/>
-            <line x1="126" y1="124" x2="278" y2="46" stroke="#DF5645" stroke-width="1.8" stroke-dasharray="5 4"/>
-            <line x1="126" y1="124" x2="278" y2="202" stroke="#DF5645" stroke-width="1.8" stroke-dasharray="5 4"/>
-
-            <line x1="20" y1="242" x2="48" y2="242" stroke="#0D9470" stroke-width="2.6"/>
-            <text x="56" y="246" font-size="11" fill="#0F2620">Labeled positive</text>
-            <line x1="190" y1="242" x2="218" y2="242" stroke="#DF5645" stroke-width="1.8" stroke-dasharray="5 4"/>
-            <text x="226" y="246" font-size="11" fill="#DF5645">False Negative (valid match!)</text>
-          </svg>
+        <div class="fig-frame" style="padding: 12px;">
+          <img src="assets/ambiguous-match.png" alt="Many-to-many ambiguous image-text matching example" style="max-height: 58vh; width: auto; object-fit: contain;" />
         </div>
 
-        <div style="display: flex; flex-direction: column; gap: 26px;">
+        <div style="display: flex; flex-direction: column; gap: 24px;">
+          <p><strong>Task (ITM):</strong> Given an image, retrieve its matching captions (and vice versa) in a shared embedding space.</p>
           <div class="stat-row">
             <div class="stat-pill warn">
               <div class="num">88.2%</div>
-              <div class="lbl">Missing caption$\to$image positives in MS-COCO</div>
+              <div class="lbl">Missing caption $\to$ image positives (COCO)</div>
             </div>
             <div class="stat-pill warn">
               <div class="num">72.1%</div>
-              <div class="lbl">Missing image$\to$caption positives in MS-COCO</div>
+              <div class="lbl">Missing image $\to$ caption positives (COCO)</div>
             </div>
           </div>
-
-          <ul class="clean">
-            <li><strong>Many-to-many reality, 1-to-1 labels:</strong> Plausible matches are penalized as negatives.</li>
-            <li><strong>Deterministic models + HNM</strong> push semantically identical items apart, twisting the embedding space.</li>
+          <ul class="clean warn">
+            <li><strong>Sparse annotations:</strong> Only collected pairs $(v_i, t_i)$ are marked positive; all other valid matches become <strong>false negatives (FNs)</strong>.</li>
           </ul>
         </div>
       </div>
     </section>
 
     <!-- ============================================================ -->
-    <!-- BRIDGE: PAIR AMBIGUITY TO PER-INPUT AMBIGUITY                -->
+    <!-- PART 1 · SLIDE 3: PREVIOUS APPROACHES (DETERMINISTIC)        -->
     <!-- ============================================================ -->
-    <section class="slide" data-title="Reformulation">
-      <div class="kicker"><span class="dot"></span>02 · Reformulation</div>
-      <h2>From Ambiguous Pairs to Ambiguous Inputs</h2>
-      <div class="content" style="gap: clamp(16px, 2.6vh, 28px);">
-        <div class="grid-2" style="align-items: stretch;">
-          <div class="card warn">
-            <h3 style="color: var(--coral);">Pair-specific view</h3>
-            <p>“How ambiguous is the match between <strong>this image and this caption</strong>?”</p>
-            <p style="margin-top: 10px;">But each encoder sees only its own input, so neither $\sigma_v^2$ nor $\sigma_t^2$ can depend on the partner.</p>
+    <section class="slide" data-title="1. Deterministic Baselines">
+      <div class="kicker"><span class="dot"></span>01 · Previous Approaches</div>
+      <h2>Standard Deterministic Models Break Under False Negatives</h2>
+      <div class="content grid-2">
+        <div class="card" style="padding: 26px;">
+          <svg viewBox="0 0 420 230" width="100%" height="auto" aria-label="Deterministic embedding distortion under HNM">
+            <defs>
+              <marker id="arr-coral" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+                <path d="M0,0 L8,4 L0,8 Z" fill="#DF5645"/>
+              </marker>
+              <marker id="arr-mint" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+                <path d="M0,0 L8,4 L0,8 Z" fill="#0D9470"/>
+              </marker>
+            </defs>
+
+            <!-- Soft cluster showing semantically identical meaning -->
+            <ellipse cx="210" cy="112" rx="145" ry="76" fill="#F5FDFA" stroke="#A7EBD0" stroke-width="1.5" stroke-dasharray="6 4"/>
+            <text x="210" y="54" text-anchor="middle" font-size="11.5" font-weight="600" fill="#516E66">Semantically similar scene ("snowboarder jumping")</text>
+
+            <!-- Anchor image v1 -->
+            <circle cx="145" cy="120" r="14" fill="#0D9470"/>
+            <foreignObject x="131" y="106" width="28" height="28"><div xmlns="http://www.w3.org/1999/xhtml" class="svgm" style="color:#FFF;font-size:12px">$v_1$</div></foreignObject>
+
+            <!-- Positive caption t1 -->
+            <circle cx="215" cy="98" r="12" fill="#14B88A"/>
+            <foreignObject x="203" y="86" width="24" height="24"><div xmlns="http://www.w3.org/1999/xhtml" class="svgm" style="color:#FFF;font-size:11px">$t_1$</div></foreignObject>
+
+            <!-- False negative caption t2 (semantically same!) -->
+            <circle cx="210" cy="148" r="12" fill="#DF5645"/>
+            <foreignObject x="198" y="136" width="24" height="24"><div xmlns="http://www.w3.org/1999/xhtml" class="svgm" style="color:#FFF;font-size:11px">$t_2$</div></foreignObject>
+
+            <!-- Pull arrow -->
+            <line x1="160" y1="115" x2="198" y2="103" stroke="#0D9470" stroke-width="2.4" marker-end="url(#arr-mint)"/>
+            <text x="176" y="96" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0D9470">pull</text>
+
+            <!-- Push arrow -->
+            <line x1="160" y1="126" x2="195" y2="142" stroke="#DF5645" stroke-width="2.4" marker-end="url(#arr-coral)"/>
+            <text x="170" y="152" text-anchor="middle" font-size="10.5" font-weight="700" fill="#DF5645">push!</text>
+
+            <!-- Result label -->
+            <text x="295" y="148" text-anchor="middle" font-size="11" font-weight="600" fill="#DF5645">False negative</text>
+            <text x="295" y="163" text-anchor="middle" font-size="10" fill="#516E66">(actually valid!)</text>
+
+            <text x="210" y="216" text-anchor="middle" font-size="11.5" fill="#516E66">
+              Each input is a fixed point, leaving no room for "maybe matched"
+            </text>
+          </svg>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 18px;">
+          <div class="card">
+            <h3>1. Triplet + Hardest Negative Mining (VSE$\infty$)</h3>
+            <p>Only penalizes the <em>closest</em> non-positive pair in a batch. Under sparse labels, that "hard negative" is often a <strong>false negative</strong>, twisting the space.</p>
           </div>
-          <div class="card mint">
-            <h3 style="color: var(--mint-700);">Per-input view</h3>
-            <p>“How many partners could <strong>this input</strong> plausibly match?”</p>
-            <p style="margin-top: 10px;">“A dog” fits many images (expect larger $\sigma_t^2$). “A corgi in a red raincoat jumping a puddle” fits few (expect smaller $\sigma_t^2$).</p>
+          <div class="card">
+            <h3>2. Batch Contrastive Loss (InfoNCE / CLIP)</h3>
+            <p>Softmax forces <strong>strict 1-to-1</strong> matching inside each batch. Large backbones memorize false negatives and drop in accuracy.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- PART 2 · SLIDE 4: INTRODUCE PROBABILISTIC EMBEDDINGS         -->
+    <!-- ============================================================ -->
+    <section class="slide" data-title="2. Probabilistic Embeddings">
+      <div class="kicker"><span class="dot"></span>02 · Narrowing Down</div>
+      <h2>Idea: Replace Each Fixed Dot with a Distribution</h2>
+      <div class="content" style="gap: 24px;">
+        <div class="grid-2">
+          <!-- Deterministic dot -->
+          <div class="card" style="padding: 22px; text-align: center;">
+            <span class="tag warn">Deterministic · 1 Point</span>
+            <svg viewBox="0 0 360 175" width="100%" height="auto" aria-label="Deterministic point embedding">
+              <line x1="28" y1="138" x2="332" y2="138" stroke="#E0F0E9" stroke-width="2"/>
+              <circle cx="122" cy="80" r="10" fill="#0D9470"/>
+              <foreignObject x="108" y="46" width="28" height="26"><div xmlns="http://www.w3.org/1999/xhtml" class="svgm">$z_v$</div></foreignObject>
+              <circle cx="222" cy="80" r="10" fill="#14B88A"/>
+              <foreignObject x="208" y="46" width="32" height="26"><div xmlns="http://www.w3.org/1999/xhtml" class="svgm">$z_{t_1}$</div></foreignObject>
+              <circle cx="250" cy="100" r="10" fill="#DF5645"/>
+              <foreignObject x="256" y="87" width="34" height="26"><div xmlns="http://www.w3.org/1999/xhtml" class="svgm" style="color:#DF5645">$z_{t_2}$</div></foreignObject>
+              <text x="180" y="160" text-anchor="middle" font-size="12" fill="#516E66">Only one knob: move the point position</text>
+            </svg>
+          </div>
+
+          <!-- Probabilistic Gaussian cloud -->
+          <div class="card mint" style="padding: 22px; text-align: center;">
+            <span class="tag">Probabilistic · Distribution</span>
+            <svg viewBox="0 0 360 175" width="100%" height="auto" aria-label="Probabilistic distribution embedding">
+              <line x1="28" y1="138" x2="332" y2="138" stroke="#A7EBD0" stroke-width="2"/>
+
+              <!-- Tight distribution -->
+              <circle cx="96" cy="74" r="18" fill="rgba(13,148,112,0.16)" stroke="#0D9470" stroke-width="1.8"/>
+              <circle cx="96" cy="74" r="5" fill="#0D9470"/>
+              <foreignObject x="26" y="102" width="140" height="28"><div xmlns="http://www.w3.org/1999/xhtml" class="svgm" style="font-size:11.5px;color:#096C52">small&nbsp;$\sigma^2$ (tight)</div></foreignObject>
+
+              <!-- Spread-out distribution -->
+              <circle cx="248" cy="68" r="40" fill="rgba(20,184,138,0.14)" stroke="#14B88A" stroke-width="1.8" stroke-dasharray="5 3"/>
+              <circle cx="248" cy="68" r="5" fill="#0D9470"/>
+              <foreignObject x="168" y="110" width="160" height="28"><div xmlns="http://www.w3.org/1999/xhtml" class="svgm" style="font-size:11.5px;color:#096C52">large&nbsp;$\sigma^2$ (spread out)</div></foreignObject>
+
+              <text x="180" y="160" text-anchor="middle" font-size="12" fill="#096C52">Two knobs per input: center and spread</text>
+            </svg>
           </div>
         </div>
 
         <div class="formula-box">
-          $$x_v \mapsto \mathcal{N}(\mu_v, \sigma_v^2), \qquad x_t \mapsto \mathcal{N}(\mu_t, \sigma_t^2)$$
+          $$x \;\longmapsto\; Z \sim \mathcal{N}\!\left(\mu,\; \sigma^2\right)$$
         </div>
 
-        <ul class="clean">
-          <li><strong>Key idea:</strong> Encode each input as a <strong>probability distribution</strong> $Z \sim \mathcal{N}(\mu, \sigma^2)$, where $\sigma^2$ describes that input’s own ambiguity.</li>
-          <li><strong>How it can be learned:</strong> Training compares each input with many partners, so $\sigma^2$ can absorb how they match. This is a tendency to test, not a guarantee.</li>
+        <ul class="clean" style="max-width: 980px; margin: 0 auto;">
+          <li><strong>Two knobs for each input itself:</strong> $\mu$ is where the representation sits; $\sigma^2$ is its <strong>variance</strong> (the inherent uncertainty, ambiguity, higher variance means the input is generic, possibly many matches).</li>
         </ul>
       </div>
     </section>
 
     <!-- ============================================================ -->
-    <!-- SLIDE 3: WHY PRIOR PCME FELL SHORT -> PCME++ PILLARS         -->
+    <!-- PART 2 · SLIDE 5: BRIDGE FROM PAIR TO PER-INPUT AMBIGUITY    -->
     <!-- ============================================================ -->
-    <section class="slide" data-title="From PCME to PCME++">
-      <div class="kicker"><span class="dot"></span>03 · Background</div>
-      <h2>Why Prior Probabilistic ITM (PCME) Needed an Upgrade</h2>
-      <div class="content" style="gap: 32px;">
+    
+
+    <section class="slide" data-title="2. Pair to Per-Input Ambiguity">
+      <div class="kicker">
+        <span class="dot"></span>02 · Why Per-Input Variance?
+      </div>
+
+      <h2>How Can One Input Match Many Others?</h2>
+
+      <div class="content">
         <div class="grid-2">
           <div class="card warn">
-            <h3 style="color: var(--coral);">Bottleneck 1 · Heavy Monte Carlo Cost</h3>
-            <p>PCME draws $J$ random samples per item and averages $O(J^2)$ pairwise distances.</p>
-            <p style="margin-top: 10px;"><strong>Result:</strong> Slow training, high memory, and <strong>incompatible with FAISS ANN</strong>.</p>
+            <span class="tag warn">Fixed Embedding</span>
+            <h3>One Point, Many Matches</h3>
+            <p>Different valid matches pull the same embedding toward different locations.</p>
           </div>
-          <div class="card warn">
-            <h3 style="color: var(--coral);">Bottleneck 2 · Loss Saturation under FNs</h3>
-            <p>Matching probability saturates when overwhelmed by abundant false negatives ($\times 8.47$ more true positives in COCO).</p>
-            <p style="margin-top: 10px;"><strong>Result:</strong> Weak gradients and suboptimal retrieval convergence.</p>
-          </div>
-        </div>
 
-        <div class="grid-3">
           <div class="card mint">
-            <h3>1. Closed-Form Distance</h3>
-            <p>Replace MC sampling with exact <strong>CSD</strong>: 33% faster &amp; FAISS-ready.</p>
-          </div>
-          <div class="card mint">
-            <h3>2. Pseudo-Positives (PP)</h3>
-            <p>Soften false-negative penalties using closer in-batch candidates.</p>
-          </div>
-          <div class="card mint">
-            <h3>3. Pairwise MSDA</h3>
-            <p>Apply Mixup/CutMix with smooth labels $m_{vt} = \lambda$ via pairwise BCE.</p>
+            <span class="tag">Probabilistic Embedding</span>
+            <h3>One Distribution, Many Matches</h3>
+            <p>A wider distribution can overlap with multiple valid matches, reducing the need to move its mean toward each one.</p>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ============================================================ -->
-    <!-- SLIDE 4: METHODOLOGY - CSD VS WASSERSTEIN-2                  -->
+    <!-- PART 2 · SLIDE 6: FIRST ATTEMPT (PCME) & ITS 2 GAPS          -->
     <!-- ============================================================ -->
-    <section class="slide" data-title="Closed-Form Sampled Distance">
-      <div class="kicker"><span class="dot"></span>04 · Methodology</div>
-      <h2>Closed-Form Sampled Distance (CSD)</h2>
-      <div class="content" style="gap: 28px;">
-        <div class="formula-box">
-          $$d(Z_v, Z_t) = \mathbb{E}_{Z_v, Z_t}\left[\|Z_v - Z_t\|_2^2\right] = \|\mu_v - \mu_t\|_2^2 + \|\sigma_v^2 + \sigma_t^2\|_1$$
-        </div>
+    <section class="slide" data-title="2. PCME (2021) & Its Gaps">
+      <div class="kicker"><span class="dot"></span>02 · Existing Probabilistic Method</div>
+      <h2>First Attempt: PCME (2021) and the 2 Gaps It Left Open</h2>
+      <div class="content" style="gap: 24px;">
+        <!-- Plain-English visual of how PCME actually works -->
+        <div class="card" style="padding: 20px 28px;">
+          <svg viewBox="0 0 760 164" width="100%" height="auto" aria-label="How PCME Monte Carlo matching probability works">
+            <!-- Cloud Z_v -->
+            <circle cx="95" cy="68" r="48" fill="#ECFBF4" stroke="#0D9470" stroke-width="1.8"/>
+            <circle cx="76" cy="46" r="5" fill="#0D9470"/>
+            <circle cx="110" cy="54" r="5" fill="#0D9470"/>
+            <circle cx="84" cy="82" r="5" fill="#0D9470"/>
+            <circle cx="116" cy="90" r="5" fill="#0D9470"/>
+            <foreignObject x="18" y="124" width="154" height="28"><div xmlns="http://www.w3.org/1999/xhtml" class="svgm" style="font-size:12px">Sample&nbsp;$J$&nbsp;dots from&nbsp;$Z_v$</div></foreignObject>
 
-        <div class="grid-2">
-          <div class="card">
-            <h3>Why CSD Works (vs. Wasserstein-2)</h3>
-            <ul class="clean" style="margin-top: 14px;">
-              <li><strong>Certain match:</strong> Minimizing $d$ shrinks $\sigma_v^2$ and $\sigma_t^2$ toward $0$.</li>
-              <li><strong>Ambiguous match:</strong> Keeping $\sigma^2$ large balances positive &amp; negative penalties without distorting $\mu$.</li>
-              <li><strong>Why not $W_2$?</strong> $W_2^2 = \|\mu_v - \mu_t\|_2^2 + \|\sigma_v - \sigma_t\|_2^2$ only pushes $\sigma_v \approx \sigma_t$, with no incentive to make certain $\sigma$ small.</li>
-            </ul>
-          </div>
+            <!-- Cloud Z_t -->
+            <circle cx="315" cy="68" r="48" fill="#ECFBF4" stroke="#14B88A" stroke-width="1.8"/>
+            <circle cx="295" cy="50" r="5" fill="#14B88A"/>
+            <circle cx="332" cy="46" r="5" fill="#14B88A"/>
+            <circle cx="298" cy="86" r="5" fill="#14B88A"/>
+            <circle cx="334" cy="84" r="5" fill="#14B88A"/>
+            <foreignObject x="238" y="124" width="154" height="28"><div xmlns="http://www.w3.org/1999/xhtml" class="svgm" style="font-size:12px">Sample&nbsp;$J$&nbsp;dots from&nbsp;$Z_t$</div></foreignObject>
 
-          <div class="card mint">
-            <h3>Pairwise Matching Objective</h3>
-            <p style="margin-bottom: 14px;">Plug exact CSD directly into Binary Cross-Entropy:</p>
-            <div class="formula-inline-box" style="background: #FFFFFF; padding: 14px 16px; border-radius: 12px; border: 1px solid var(--mint-200); text-align: center;">
-              $$p(m=1 \mid v, t) = \text{sigmoid}\!\left(-a \cdot d(Z_v, Z_t) + b\right)$$
-              $$\mathcal{L} = \mathcal{L}_{\text{BCE}} + \alpha \mathcal{L}_{\text{PP}} + \beta \mathcal{L}_{\text{VIB}}$$
-            </div>
-            <p style="margin-top: 14px;">
-              <strong>VIB</strong> $\left(D_{\text{KL}}(Z \,\|\, \mathcal{N}(0, I)),\; \beta = 10^{-4}\right)$ prevents variance collapse ($\sigma \to 0$).
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
+            <!-- Criss-cross lines (all J x J pairs) -->
+            <line x1="76" y1="46" x2="295" y2="50" stroke="#9DBBB1" stroke-width="1" stroke-dasharray="3 3"/>
+            <line x1="76" y1="46" x2="298" y2="86" stroke="#9DBBB1" stroke-width="1" stroke-dasharray="3 3"/>
+            <line x1="110" y1="54" x2="295" y2="50" stroke="#9DBBB1" stroke-width="1" stroke-dasharray="3 3"/>
+            <line x1="110" y1="54" x2="332" y2="46" stroke="#9DBBB1" stroke-width="1" stroke-dasharray="3 3"/>
+            <line x1="84" y1="82" x2="298" y2="86" stroke="#9DBBB1" stroke-width="1" stroke-dasharray="3 3"/>
+            <line x1="84" y1="82" x2="334" y2="84" stroke="#9DBBB1" stroke-width="1" stroke-dasharray="3 3"/>
+            <line x1="116" y1="90" x2="332" y2="46" stroke="#9DBBB1" stroke-width="1" stroke-dasharray="3 3"/>
+            <line x1="116" y1="90" x2="334" y2="84" stroke="#9DBBB1" stroke-width="1" stroke-dasharray="3 3"/>
 
-    <!-- ============================================================ -->
-    <!-- SLIDE 5: ARCHITECTURE + PP & MSDA                            -->
-    <!-- ============================================================ -->
-    <section class="slide" data-title="Architecture & Optimization">
-      <div class="kicker"><span class="dot"></span>05 · Architecture &amp; Optimization</div>
-      <h2>Dual-Encoder Architecture &amp; Soft-Label Training</h2>
-      <div class="content grid-2-wide">
-        <div class="card" style="padding: 24px 28px;">
-          <svg viewBox="0 0 540 270" width="100%" height="auto" aria-label="PCME++ Dual-Encoder Architecture">
-            <rect x="10" y="34" width="84" height="44" rx="10" fill="#ECFBF4" stroke="#14B88A" stroke-width="1.6"/>
-            <foreignObject x="10" y="34" width="84" height="44"><div xmlns="http://www.w3.org/1999/xhtml" class="svgm" style="font-size:12.5px">Image&nbsp;$x_v$</div></foreignObject>
+            <rect x="164" y="52" width="82" height="32" rx="8" fill="#FFFFFF" stroke="#E0F0E9" stroke-width="1.5"/>
+            <foreignObject x="164" y="52" width="82" height="32"><div xmlns="http://www.w3.org/1999/xhtml" class="svgm" style="font-size:12px">$J \times J$&nbsp;pairs</div></foreignObject>
 
-            <line x1="94" y1="56" x2="122" y2="56" stroke="#516E66" stroke-width="1.8"/>
-            <rect x="122" y="28" width="128" height="56" rx="10" fill="#FFFFFF" stroke="#A7EBD0" stroke-width="1.8"/>
-            <text x="186" y="52" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0F2620">ViT Backbone</text>
-            <text x="186" y="70" text-anchor="middle" font-size="10.5" fill="#516E66">(CLIP init, shared)</text>
+            <!-- Arrow to formula -->
+            <line x1="374" y1="68" x2="412" y2="68" stroke="#0D9470" stroke-width="2.4"/>
+            <polygon points="412,62 424,68 412,74" fill="#0D9470"/>
 
-            <line x1="250" y1="45" x2="290" y2="30" stroke="#0D9470" stroke-width="1.8"/>
-            <line x1="250" y1="67" x2="290" y2="84" stroke="#14B88A" stroke-width="1.8"/>
-
-            <rect x="290" y="10" width="112" height="36" rx="8" fill="#ECFBF4" stroke="#0D9470" stroke-width="1.5"/>
-            <foreignObject x="290" y="10" width="112" height="36"><div xmlns="http://www.w3.org/1999/xhtml" class="svgm" style="font-size:11.5px">$\mu_v$&nbsp;Head + GPO</div></foreignObject>
-
-            <rect x="290" y="64" width="112" height="36" rx="8" fill="#ECFBF4" stroke="#14B88A" stroke-width="1.5"/>
-            <foreignObject x="290" y="64" width="112" height="36"><div xmlns="http://www.w3.org/1999/xhtml" class="svgm" style="font-size:11.5px">$\log\sigma_v^2$ + GPO</div></foreignObject>
-
-            <rect x="10" y="182" width="84" height="44" rx="10" fill="#ECFBF4" stroke="#14B88A" stroke-width="1.6"/>
-            <foreignObject x="10" y="182" width="84" height="44"><div xmlns="http://www.w3.org/1999/xhtml" class="svgm" style="font-size:12.5px">Text&nbsp;$x_t$</div></foreignObject>
-
-            <line x1="94" y1="204" x2="122" y2="204" stroke="#516E66" stroke-width="1.8"/>
-            <rect x="122" y="176" width="128" height="56" rx="10" fill="#FFFFFF" stroke="#A7EBD0" stroke-width="1.8"/>
-            <text x="186" y="200" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0F2620">Text Transformer</text>
-            <text x="186" y="218" text-anchor="middle" font-size="10.5" fill="#516E66">(11 shared layers)</text>
-
-            <line x1="250" y1="193" x2="290" y2="178" stroke="#0D9470" stroke-width="1.8"/>
-            <line x1="250" y1="215" x2="290" y2="232" stroke="#14B88A" stroke-width="1.8"/>
-
-            <rect x="290" y="158" width="112" height="36" rx="8" fill="#ECFBF4" stroke="#0D9470" stroke-width="1.5"/>
-            <foreignObject x="290" y="158" width="112" height="36"><div xmlns="http://www.w3.org/1999/xhtml" class="svgm" style="font-size:11.5px">$\mu_t$&nbsp;Head + GPO</div></foreignObject>
-
-            <rect x="290" y="212" width="112" height="36" rx="8" fill="#ECFBF4" stroke="#14B88A" stroke-width="1.5"/>
-            <foreignObject x="290" y="212" width="112" height="36"><div xmlns="http://www.w3.org/1999/xhtml" class="svgm" style="font-size:11.5px">$\log\sigma_t^2$ + GPO</div></foreignObject>
-
-            <line x1="402" y1="56" x2="438" y2="115" stroke="#0D9470" stroke-width="2"/>
-            <line x1="402" y1="204" x2="438" y2="145" stroke="#0D9470" stroke-width="2"/>
-            <rect x="434" y="102" width="96" height="56" rx="12" fill="#0D9470"/>
-            <text x="482" y="127" text-anchor="middle" font-size="13" font-weight="800" fill="#FFFFFF">CSD</text>
-            <foreignObject x="434" y="130" width="96" height="22"><div xmlns="http://www.w3.org/1999/xhtml" class="svgm" style="font-size:10.5px;font-weight:400;color:#D5F5E7">$O(N+M)$</div></foreignObject>
+            <rect x="430" y="30" width="318" height="76" rx="12" fill="#F5FDFA" stroke="#A7EBD0" stroke-width="1.5"/>
+            <foreignObject x="436" y="36" width="306" height="64"><div xmlns="http://www.w3.org/1999/xhtml" class="svgm" style="font-size:12.5px;font-weight:600">$\displaystyle p(m\mid v,t) \approx \frac{1}{J^2}\sum_{i,j}\sigma\!\left(-a\|z_v^i - z_t^j\|_2 + b\right)$</div></foreignObject>
           </svg>
         </div>
 
-        <div style="display: flex; flex-direction: column; gap: 20px;">
-          <div class="card mint">
-            <h3>Pseudo-Positives (PP)</h3>
-            <p>Any in-batch $t'$ with $d(Z_v, Z_{t'}) \le d(Z_v, Z_t)$ is treated as a pseudo-positive ($\alpha = 0.1$).</p>
+
+        <div class="grid-2">
+          <div class="card warn">
+            <span class="tag warn">Gap A · Expensive Sampling</span>
+            <h3>High Cost &amp; No FAISS</h3>
+            <p>
+              $J=8$ requires <strong>64 distances per pair</strong>
+              and <strong>8× storage</strong>.
+              Random sampling prevents standard FAISS search.
+            </p>
           </div>
+
+          <div class="card warn">
+            <span class="tag warn">Gap B · False Negatives</span>
+            <h3>Misleading Training Signals</h3>
+            <p>
+              COCO has <strong>8.47× more valid matches</strong>
+              than labeled.
+              Unlabeled positives are treated as negatives,
+              weakening learning.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- PART 3 · SLIDE 7: PCME++ ARCHITECTURE                        -->
+    <!-- ============================================================ -->
+    <section class="slide" data-title="3. Architecture Overview">
+      <div class="kicker"><span class="dot"></span>03 · PCME++ Method</div>
+      <h2>Architecture: One Shared Backbone, Two Lightweight Heads</h2>
+      <div class="content" style="gap: 20px;">
+        <div class="card" style="padding: 18px 28px; max-width: 820px; width: 100%; margin: 0 auto;">
+          <svg viewBox="0 0 660 270" width="100%" height="auto" style="max-height: 36vh; display: block; margin: 0 auto;" aria-label="PCME++ Dual-Encoder Architecture">
+            <!-- Image branch -->
+            <rect x="14" y="34" width="96" height="48" rx="10" fill="#ECFBF4" stroke="#14B88A" stroke-width="1.8"/>
+            <foreignObject x="14" y="34" width="96" height="48"><div xmlns="http://www.w3.org/1999/xhtml" class="svgm" style="font-size:13px">Image&nbsp;$x_v$</div></foreignObject>
+
+            <line x1="110" y1="58" x2="142" y2="58" stroke="#516E66" stroke-width="2"/>
+            <rect x="142" y="28" width="150" height="60" rx="12" fill="#FFFFFF" stroke="#A7EBD0" stroke-width="1.8"/>
+            <text x="217" y="53" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0F2620">Visual Encoder</text>
+            <text x="217" y="72" text-anchor="middle" font-size="11" fill="#516E66">CLIP ViT (shared layers)</text>
+
+            <line x1="292" y1="45" x2="334" y2="30" stroke="#0D9470" stroke-width="2"/>
+            <line x1="292" y1="71" x2="334" y2="86" stroke="#14B88A" stroke-width="2"/>
+
+            <rect x="334" y="10" width="158" height="38" rx="9" fill="#ECFBF4" stroke="#0D9470" stroke-width="1.6"/>
+            <foreignObject x="334" y="10" width="158" height="38"><div xmlns="http://www.w3.org/1999/xhtml" class="svgm" style="font-size:11.5px">$\mu_v$ (center, L2-norm)</div></foreignObject>
+
+            <rect x="334" y="66" width="158" height="38" rx="9" fill="#ECFBF4" stroke="#14B88A" stroke-width="1.6"/>
+            <foreignObject x="334" y="66" width="158" height="38"><div xmlns="http://www.w3.org/1999/xhtml" class="svgm" style="font-size:11.5px">$\log\sigma_v^2$ (spread)</div></foreignObject>
+
+            <!-- Text branch -->
+            <rect x="14" y="182" width="96" height="48" rx="10" fill="#ECFBF4" stroke="#14B88A" stroke-width="1.8"/>
+            <foreignObject x="14" y="182" width="96" height="48"><div xmlns="http://www.w3.org/1999/xhtml" class="svgm" style="font-size:13px">Text&nbsp;$x_t$</div></foreignObject>
+
+            <line x1="110" y1="206" x2="142" y2="206" stroke="#516E66" stroke-width="2"/>
+            <rect x="142" y="176" width="150" height="60" rx="12" fill="#FFFFFF" stroke="#A7EBD0" stroke-width="1.8"/>
+            <text x="217" y="201" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0F2620">Text Encoder</text>
+            <text x="217" y="220" text-anchor="middle" font-size="11" fill="#516E66">11 shared Transformer layers</text>
+
+            <line x1="292" y1="193" x2="334" y2="178" stroke="#0D9470" stroke-width="2"/>
+            <line x1="292" y1="219" x2="334" y2="234" stroke="#14B88A" stroke-width="2"/>
+
+            <rect x="334" y="158" width="158" height="38" rx="9" fill="#ECFBF4" stroke="#0D9470" stroke-width="1.6"/>
+            <foreignObject x="334" y="158" width="158" height="38"><div xmlns="http://www.w3.org/1999/xhtml" class="svgm" style="font-size:11.5px">$\mu_t$ (center, L2-norm)</div></foreignObject>
+
+            <rect x="334" y="214" width="158" height="38" rx="9" fill="#ECFBF4" stroke="#14B88A" stroke-width="1.6"/>
+            <foreignObject x="334" y="214" width="158" height="38"><div xmlns="http://www.w3.org/1999/xhtml" class="svgm" style="font-size:11.5px">$\log\sigma_t^2$ (spread)</div></foreignObject>
+
+            <!-- Merge to CSD -->
+            <line x1="492" y1="58" x2="534" y2="115" stroke="#0D9470" stroke-width="2.2"/>
+            <line x1="492" y1="206" x2="534" y2="149" stroke="#0D9470" stroke-width="2.2"/>
+            <rect x="532" y="96" width="114" height="72" rx="14" fill="#0D9470"/>
+            <text x="589" y="128" text-anchor="middle" font-size="16" font-weight="800" fill="#FFFFFF">CSD</text>
+            <foreignObject x="532" y="136" width="114" height="24"><div xmlns="http://www.w3.org/1999/xhtml" class="svgm" style="font-size:11px;font-weight:500;color:#D5F5E7">no sampling!</div></foreignObject>
+          </svg>
+        </div>
+
+        <div class="grid-3">
+          <div class="card mint" style="padding: 16px 20px;">
+            <p><strong>Dual-encoder:</strong> Encodes images &amp; text separately $\implies$ fast $O(N + M)$ retrieval.</p>
+          </div>
+          <div class="card mint" style="padding: 16px 20px;">
+            <p><strong>Minimal overhead:</strong> Duplicates only the <em>last</em> Transformer block for the $\log\sigma^2$ head.</p>
+          </div>
+          <div class="card" style="padding: 16px 20px;">
+            <p><strong>Diagonal Gaussian:</strong> Only $D$ variance numbers per input instead of a $D \times D$ matrix.</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- PART 3 · SLIDE 8: FIX 1 - CSD (CLOSED-FORM DISTANCE)         -->
+    <!-- ============================================================ -->
+    <section class="slide" data-title="3. Fix 1: Closed-Form Distance">
+      <div class="kicker"><span class="dot"></span>03 · PCME++ Fix 1 (Solves Gap A)</div>
+      <h2>Exact Distance Without Sampling: Center Gap + Both Spreads</h2>
+      <div class="content" style="gap: 22px;">
+        <div class="formula-box">
+          $$d(Z_v, Z_t) = \mathbb{E}\!\left[\|Z_v - Z_t\|_2^2\right] = \underbrace{\|\mu_v - \mu_t\|_2^2}_{\text{center gap}} \;+\; \underbrace{\|\sigma_v^2 + \sigma_t^2\|_1}_{\text{both spreads}}$$
+        </div>
+
+        <div class="grid-2">
+          <!-- 2-cloud visual intuition -->
+          <div class="card" style="padding: 22px;">
+            <svg viewBox="0 0 400 180" width="100%" height="auto" aria-label="CSD intuition comparing certain vs ambiguous matches">
+              <!-- Case 1: Certain match -->
+              <text x="16" y="26" font-size="12" font-weight="700" fill="#096C52">Case 1 · Certain match (always positive)</text>
+              <circle cx="152" cy="58" r="15" fill="rgba(13,148,112,0.18)" stroke="#0D9470" stroke-width="1.8"/>
+              <circle cx="180" cy="58" r="15" fill="rgba(20,184,138,0.18)" stroke="#14B88A" stroke-width="1.8"/>
+              <foreignObject x="220" y="38" width="166" height="22"><div xmlns="http://www.w3.org/1999/xhtml" class="svgm" style="font-size:11.5px;font-weight:600;color:#0F2620">$\mu_v \approx \mu_t$</div></foreignObject>
+              <foreignObject x="220" y="59" width="166" height="22"><div xmlns="http://www.w3.org/1999/xhtml" class="svgm" style="font-size:11.5px;font-weight:600;color:#0D9470">$\sigma^2 \text{ shrinks} \to 0$</div></foreignObject>
+
+              <line x1="16" y1="90" x2="384" y2="90" stroke="#E0F0E9" stroke-width="1.5"/>
+
+              <!-- Case 2: Ambiguous match -->
+              <text x="16" y="114" font-size="12" font-weight="700" fill="#DF5645">Case 2 · Ambiguous match (sometimes FN)</text>
+              <circle cx="150" cy="146" r="26" fill="rgba(13,148,112,0.12)" stroke="#0D9470" stroke-width="1.8" stroke-dasharray="4 3"/>
+              <circle cx="182" cy="146" r="26" fill="rgba(223,86,69,0.10)" stroke="#DF5645" stroke-width="1.8" stroke-dasharray="4 3"/>
+              <foreignObject x="220" y="126" width="166" height="22"><div xmlns="http://www.w3.org/1999/xhtml" class="svgm" style="font-size:11.5px;font-weight:600;color:#0F2620">$\mu_v \approx \mu_t$&nbsp;kept intact</div></foreignObject>
+              <foreignObject x="220" y="147" width="166" height="22"><div xmlns="http://www.w3.org/1999/xhtml" class="svgm" style="font-size:11.5px;font-weight:600;color:#DF5645">$\sigma^2$&nbsp;stays large</div></foreignObject>
+            </svg>
+          </div>
+
+          <ul class="clean">
+            <li><strong>No Monte Carlo needed:</strong> One exact matrix multiply instead of $J^2$ random pairs (<strong>33% faster training</strong> and <strong>FAISS-ready</strong>).</li>
+            <li><strong>Behaves like uncertainty:</strong> To pull a certain pair closer, the model must shrink both $\sigma_v^2$ and $\sigma_t^2$.</li>
+            <li><strong>Why not Wasserstein-2?</strong> $W_2^2$ uses $\|\sigma_v - \sigma_t\|_2^2$, which only asks variances to be <em>equal</em>, never <em>small</em>.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- PART 3 · SLIDE 9: TRAINING OBJECTIVE (BCE + VIB)             -->
+    <!-- ============================================================ -->
+    <section class="slide" data-title="3. Loss: Pairwise BCE + VIB">
+      <div class="kicker"><span class="dot"></span>03 · PCME++ Training Objective</div>
+      <h2>Pairwise Matching Loss + Preventing Variance Collapse</h2>
+      <div class="content" style="gap: 26px;">
+        <div class="formula-box">
+          $$p(m=1 \mid v, t) = \text{sigmoid}\!\left(-a \cdot d(Z_v, Z_t) + b\right)$$
+        </div>
+
+        <div class="grid-2">
           <div class="card mint">
-            <h3>Image MSDA (Mixup / CutMix)</h3>
-            <p>Mix 25% of batch images with $\lambda \sim \text{Beta}(2, 2)$ and set smooth label $m_{vt} = \lambda$, which is trivial because BCE is <strong>pair-wise</strong>.</p>
+            <span class="tag">Main Loss · Pairwise BCE</span>
+            <h3>Each Pair Is Scored Independently</h3>
+            <p>Plug $p(m=1\mid v,t)$ straight into standard Binary Cross-Entropy against label $m_{vt} \in [0, 1]$ (with learnable scale $a$, shift $b$).</p>
+            <p style="margin-top: 10px;"><strong>Why this matters:</strong> Unlike triplet loss or softmax InfoNCE, changing one pair's label doesn't break the rest of the batch.</p>
+          </div>
+
+          <div class="card">
+            <span class="tag">Regularizer · VIB</span>
+            <h3>Stop Variance Collapse ($\sigma \to 0$)</h3>
+            <p>Without a brake, CSD could minimize positive distances by collapsing every cloud back to a dot.</p>
+            <div style="margin-top: 12px; font-size: clamp(14px, 1.15vw, 18px); text-align: center; background: var(--mint-25); padding: 10px; border-radius: 10px; border: 1px solid var(--border);">
+              $$\mathcal{L}_{\text{VIB}} = D_{\text{KL}}\!\left(\mathcal{N}(\mu, \sigma^2)\,\|\,\mathcal{N}(0, I)\right), \quad \beta = 10^{-4}$$
+            </div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ============================================================ -->
-    <!-- SLIDE 6: PAPER BENCHMARK HIGHLIGHTS                          -->
+    <!-- PART 3 · SLIDE 10: FIX 2 - PP & MSDA (MATRIX VISUAL)         -->
     <!-- ============================================================ -->
-    <section class="slide" data-title="Paper Benchmark Results">
-      <div class="kicker"><span class="dot"></span>06 · Paper Highlights</div>
-      <h2>Where PCME++ Shines: Scaling &amp; Noisy Data</h2>
+    <section class="slide" data-title="3. Fix 2: Soft Labels (PP & MSDA)">
+      <div class="kicker"><span class="dot"></span>03 · PCME++ Fix 2 (Solves Gap B)</div>
+      <h2>Pairwise BCE Lets Us Soften False Negatives Effortlessly</h2>
+      <div class="content grid-2">
+        <!-- Mini-batch matrix visual comparison -->
+        <div class="card" style="padding: 22px 26px;">
+          <div class="grid-2" style="gap: 16px; align-items: start;">
+            <div style="text-align: center;">
+              <h3 style="font-size: 15px; margin-bottom: 4px;">Hard 1-to-1 Matrix</h3>
+              <p style="font-size: 12px;">Triplet / InfoNCE</p>
+              <div class="mtx">
+                <div class="pos">1</div><div>0</div><div>0</div><div>0</div>
+                <div>0</div><div class="pos">1</div><div class="fn">0!</div><div>0</div>
+                <div>0</div><div class="fn">0!</div><div class="pos">1</div><div>0</div>
+                <div>0</div><div>0</div><div>0</div><div class="pos">1</div>
+              </div>
+              <p style="font-size: 11.5px; color: var(--coral);">Valid FNs forced to <strong>0</strong></p>
+            </div>
+
+            <div style="text-align: center;">
+              <h3 style="font-size: 15px; margin-bottom: 4px;">PCME++ Soft Matrix</h3>
+              <p style="font-size: 12px;">Pairwise BCE</p>
+              <div class="mtx">
+                <div class="soft">0.6</div><div class="soft">0.4</div><div>0</div><div>0</div>
+                <div>0</div><div class="pos">1</div><div class="pp">PP</div><div>0</div>
+                <div>0</div><div class="pp">PP</div><div class="pos">1</div><div>0</div>
+                <div>0</div><div>0</div><div>0</div><div class="pos">1</div>
+              </div>
+              <p style="font-size: 11.5px; color: var(--mint-700);">Soft labels fit right in</p>
+            </div>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 18px;">
+          <div class="card mint">
+            <h3>1. Pseudo-Positives (PP)</h3>
+            <p>If an unlabeled caption $t'$ is <em>closer</em> than the ground-truth $t$, i.e. $d(Z_v, Z_{t'}) \le d(Z_v, Z_t)$, treat it as a positive in an extra loss term ($\alpha = 0.1$).</p>
+          </div>
+          <div class="card mint">
+            <h3>2. Image MSDA (Mixup / CutMix)</h3>
+            <p>Blend 25% of batch images with ratio $\lambda \sim \text{Beta}(2,2)$ and set the target directly to $m_{vt} = \lambda \in [0, 1]$.</p>
+          </div>
+          <div class="formula-box compact-col" style="padding: 12px 16px;">
+            $$\mathcal{L} = \mathcal{L}_{\text{match}} + \alpha \mathcal{L}_{\text{PP}} + \beta \mathcal{L}_{\text{VIB}}$$
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- PART 4 · SLIDE 11: PAPER BENCHMARK HIGHLIGHTS                -->
+    <!-- ============================================================ -->
+    <section class="slide" data-title="4. Paper Benchmarks">
+      <div class="kicker"><span class="dot"></span>04 · Paper Results</div>
+      <h2>Where PCME++ Shines: Big Backbones &amp; Noisy Data</h2>
       <div class="content grid-2">
         <div class="card">
           <h3>Scaling to ViT-L/14 (COCO RSUM $\uparrow$)</h3>
-          <p style="font-size: 0.9em; margin-bottom: 20px;">Deterministic methods drop on ViT-L/14 by overfitting FNs; PCME++ keeps improving.</p>
+          <p style="font-size: 0.9em; margin-bottom: 18px;">Deterministic methods drop on ViT-L/14 by overfitting FNs; PCME++ keeps improving.</p>
           <div class="bar-group">
             <div class="bar-row">
               <strong>PCME++</strong>
@@ -872,7 +1174,7 @@
 
         <div class="card">
           <h3>50% Noisy Correspondence (ViT-B/32 RSUM $\uparrow$)</h3>
-          <p style="font-size: 0.9em; margin-bottom: 20px;">Half of training image-caption pairs randomly shuffled (without noise-specific modules).</p>
+          <p style="font-size: 0.9em; margin-bottom: 18px;">Half of training pairs randomly shuffled (without noise-specific modules).</p>
           <div class="bar-group">
             <div class="bar-row">
               <strong>PCME++</strong>
@@ -900,12 +1202,12 @@
     </section>
 
     <!-- ============================================================ -->
-    <!-- SLIDE 7: EXPERIMENT 1 - 2D TOY DEMO                          -->
+    <!-- PART 4 · SLIDE 12: OUR EXP 1 - 2D TOY PROOF                  -->
     <!-- ============================================================ -->
-    <section class="slide" data-title="Experiment 1: 2D Toy Demo">
-      <div class="kicker"><span class="dot"></span>07 · Our Experiment 1</div>
+    <section class="slide" data-title="4. Exp 1: 2D Toy Proof">
+      <div class="kicker"><span class="dot"></span>04 · Our Experiment 1</div>
       <h2>2D Toy Proof: CSD Separates Ambiguity Cleanly</h2>
-      <div class="content" style="gap: 22px;">
+      <div class="content" style="gap: 20px;">
         <div class="fig-frame">
           <img src="outputs/exp1/toy_2d_comparison.png" alt="Experiment 1: 2D Toy Embedding Space Comparison" />
           <div class="fig-caption">1,500 points (3 classes + 30% ambiguous boundary points). Circle area $\propto \|\sigma^2\|_1$.</div>
@@ -928,37 +1230,37 @@
     </section>
 
     <!-- ============================================================ -->
-    <!-- SLIDE 8: EXPERIMENT 2A2 - PROMPT UNCERTAINTY (STRENGTH)      -->
+    <!-- PART 4 · SLIDE 13: OUR EXP 2 (STRENGTH) - PROMPT FILTERING   -->
     <!-- ============================================================ -->
-    <section class="slide" data-title="Experiment 2: Prompt Filtering">
-      <div class="kicker"><span class="dot"></span>08 · Our Experiment 2 (Strength)</div>
+    <section class="slide" data-title="4. Exp 2: Prompt Ranking">
+      <div class="kicker"><span class="dot"></span>04 · Our Experiment 2 (What Works)</div>
       <h2>Pretrained $\sigma_t^2$ Flags Noisy CLIP Prompt Templates</h2>
-      <div class="content" style="gap: 22px;">
+      <div class="content" style="gap: 20px;">
         <div class="fig-frame">
           <img src="outputs/exp2/prompt_uncertainty.png" alt="CLIP 80-Prompt Uncertainty Ranking" />
           <div class="fig-caption">Pretrained <code>HfPCMEPPModel</code> (ViT-B/16) ranking all 80 CLIP ImageNet prompts for "cat" (§3.5 replication).</div>
         </div>
-        <div class="grid-2" style="gap: 24px;">
-          <div class="card mint" style="padding: 16px 24px;">
+        <div class="grid-2" style="gap: 22px;">
+          <div class="card mint" style="padding: 15px 22px;">
             <p><strong>Low $\|\sigma_t^2\|_1$ (Certain):</strong> Clean photographic phrasing (<em>"a photo of the large cat"</em>, $0.0668$).</p>
           </div>
-          <div class="card warn" style="padding: 16px 24px;">
-            <p><strong>High $\|\sigma_t^2\|_1$ (Uncertain):</strong> Stylistic or noisy web jargon (<em>"embroidered"</em>, <em>"plushie"</em>, <em>"itap"</em>, $0.0746$).</p>
+          <div class="card warn" style="padding: 15px 22px;">
+            <p><strong>High $\|\sigma_t^2\|_1$ (Uncertain):</strong> Stylistic web jargon (<em>"embroidered"</em>, <em>"plushie"</em>, <em>"itap"</em>, $0.0746$).</p>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ============================================================ -->
-    <!-- SLIDE 9: EXPERIMENT 3A - GALLERY SCALING                     -->
+    <!-- PART 4 · SLIDE 14: OUR EXP 3A - GALLERY SCALING              -->
     <!-- ============================================================ -->
-    <section class="slide" data-title="Experiment 3a: Gallery Scaling">
-      <div class="kicker"><span class="dot"></span>09 · Our Experiment 3 (IR Scalability, 1/2)</div>
-      <h2>Closed-Form CSD + FAISS Scales with Gallery Size</h2>
-      <div class="content" style="gap: 22px;">
+    <section class="slide" data-title="4. Exp 3a: Gallery Scaling">
+      <div class="kicker"><span class="dot"></span>04 · Our Experiment 3 (IR Scalability, 1/2)</div>
+      <h2>Closing Gap A: CSD + FAISS Scales with Gallery Size</h2>
+      <div class="content" style="gap: 20px;">
         <div class="fig-frame">
           <img src="outputs/exp3/scalability_gallery_size.png" alt="Latency and Memory vs Gallery Size" />
-          <div class="fig-caption">Gallery scaling ($N = 1\text{K} \to 50\text{K},\; D = 512,\; J = 8$)</div>
+          <div class="fig-caption">Gallery scaling ($N = 1\text{K} \to 50\text{K},\; D = 512,\; J = 8$): FAISS searches $\mu$, then re-ranks top-200 by $\|\sigma^2\|_1$.</div>
         </div>
         <div class="stat-row" style="justify-content: center;">
           <div class="stat-pill mint">
@@ -978,15 +1280,15 @@
     </section>
 
     <!-- ============================================================ -->
-    <!-- SLIDE 10: EXPERIMENT 3B - MC SAMPLE SCALING                  -->
+    <!-- PART 4 · SLIDE 15: OUR EXP 3B - MC SAMPLE SCALING            -->
     <!-- ============================================================ -->
-    <section class="slide" data-title="Experiment 3b: MC Sample Scaling">
-      <div class="kicker"><span class="dot"></span>09 · Our Experiment 3 (IR Scalability, 2/2)</div>
+    <section class="slide" data-title="4. Exp 3b: MC Sample Scaling">
+      <div class="kicker"><span class="dot"></span>04 · Our Experiment 3 (IR Scalability, 2/2)</div>
       <h2>CSD Cost Stays Constant as PCME Blows Up with $J$</h2>
-      <div class="content" style="gap: 22px;">
+      <div class="content" style="gap: 20px;">
         <div class="fig-frame">
           <img src="outputs/exp3/scalability_mc_samples.png" alt="MC Sample Scaling and FAISS Fidelity" />
-          <div class="fig-caption">PCME $O(J^2)$ blowup vs. constant $O(1)$ CSD ($N = 5\text{K}$)</div>
+          <div class="fig-caption">PCME $O(J^2)$ blowup vs. constant $O(1)$ CSD ($N = 5\text{K}$).</div>
         </div>
         <div class="stat-row" style="justify-content: center;">
           <div class="stat-pill mint">
@@ -995,99 +1297,98 @@
           </div>
           <div class="stat-pill">
             <div class="num">$O(1)$</div>
-            <div class="lbl">CSD cost in the number of MC samples $J$</div>
+            <div class="lbl">CSD cost in number of MC samples $J$</div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ============================================================ -->
-    <!-- SLIDE 11: LIMITATIONS 1/2 - TEXT SPECIFICITY (EXP 2A1)       -->
+    <!-- PART 4 · SLIDE 16: LIMITATION 1 (CALLBACK TO SLIDE 5!)       -->
     <!-- ============================================================ -->
-    <section class="slide" data-title="Limitation: Text Specificity">
-      <div class="kicker warn"><span class="dot"></span>10 · Empirical Limitations (Our Stress Tests, 1/2)</div>
+    <section class="slide" data-title="4. Limitation: Text Specificity">
+      <div class="kicker warn"><span class="dot"></span>04 · Empirical Limitation 1 (Callback to Slide 5)</div>
       <h2>$\sigma_t^2$ Tracks Web Complexity, <em>Not</em> Semantic Broadness</h2>
-      <div class="content" style="gap: 22px;">
+      <div class="content" style="gap: 20px;">
         <div class="fig-frame">
           <img src="outputs/exp2/text_specificity.png" alt="Specific vs Generic Caption Uncertainty" />
-          <div class="fig-caption"><strong>Part A1:</strong> Generic &gt; Specific in only <strong>1 / 8</strong> pairs.</div>
+          <div class="fig-caption">Testing our Slide 5 hypothesis: Generic &gt; Specific in only <strong>1 / 8</strong> caption pairs!</div>
         </div>
         <div class="card warn" style="padding: 16px 24px;">
-          <p><strong>Web complexity, not semantic broadness:</strong> Longer multi-attribute captions get higher $\sigma_t^2$ than short generic phrases.</p>
+          <p><strong>Why?</strong> Longer multi-attribute captions combine rarer, overlapping web concepts, yielding slightly higher $\sigma_t^2$ ($0.0725$) than short generic phrases ($0.0703$).</p>
         </div>
       </div>
     </section>
 
     <!-- ============================================================ -->
-    <!-- SLIDE 12: LIMITATIONS 2/2 - VISUAL DEGRADATION (EXP 2B)      -->
+    <!-- PART 4 · SLIDE 17: LIMITATION 2 - OOD OVERCONFIDENCE         -->
     <!-- ============================================================ -->
-    <section class="slide" data-title="Limitation: OOD Overconfidence">
-      <div class="kicker warn"><span class="dot"></span>10 · Empirical Limitations (Our Stress Tests, 2/2)</div>
+    <section class="slide" data-title="4. Limitation: OOD Overconfidence">
+      <div class="kicker warn"><span class="dot"></span>04 · Empirical Limitation 2</div>
       <h2>Corrupted Images Make $\sigma_v^2$ Go <em>Down</em>, Not Up</h2>
-      <div class="content" style="gap: 22px;">
+      <div class="content" style="gap: 20px;">
         <div class="fig-frame">
           <img src="outputs/exp2/visual_degradation.png" alt="Visual Degradation OOD Drop" />
-          <div class="fig-caption"><strong>Part B ($N=8$):</strong> Blur, Occlusion &amp; Mixup all <em>decrease</em> $\|\sigma_v^2\|_1$.</div>
+          <div class="fig-caption">Averaged across $N = 8$ COCO images: Blur, Occlusion &amp; Mixup all systematically <em>decrease</em> $\|\sigma_v^2\|_1$.</div>
         </div>
         <div class="card warn" style="padding: 16px 24px;">
-          <p><strong>Systematic OOD overconfidence:</strong> Off-manifold corruption (blur, occlusion, Mixup) makes the model <em>more</em> confident.</p>
+          <p><strong>Systematic OOD overconfidence:</strong> Pretrained $\sigma_v^2$ captures <em>in-distribution</em> ambiguity only; off-manifold corruptions make the model <em>more</em> confident.</p>
         </div>
       </div>
     </section>
 
     <!-- ============================================================ -->
-    <!-- SLIDE 13: RESEARCH GAP - VARIANCE BIAS & SCALE MISMATCH      -->
+    <!-- PART 4 · SLIDE 18: RETRIEVAL-TIME GAP                        -->
     <!-- ============================================================ -->
-    <section class="slide" data-title="Retrieval-Time Gap">
-      <div class="kicker warn"><span class="dot"></span>11 · Retrieval-Time Gap</div>
+    <section class="slide" data-title="4. Retrieval-Time Gap">
+      <div class="kicker warn"><span class="dot"></span>04 · Identified Gap (Inference Time)</div>
       <h2>$\sigma^2$ Barely Affects Retrieval Ranking at Inference</h2>
       <div class="content grid-2-wide">
         <div class="fig-frame">
           <img src="outputs/exp2/selective_retrieval.png" alt="Selective Retrieval and CSD vs Mean-Only" />
-          <div class="fig-caption">40 COCO pairs: Rejecting top 20% uncertain queries boosts R@1 ($72.5\% \to 81.3\%$), yet CSD and Mean-only are identical.</div>
+          <div class="fig-caption">40 COCO pairs: Rejecting top 20% uncertain queries boosts R@1 ($72.5\% \to 81.3\%$), yet CSD and Mean-only curves overlap completely.</div>
         </div>
 
-        <div style="display: flex; flex-direction: column; gap: 20px;">
+        <div style="display: flex; flex-direction: column; gap: 18px;">
           <div class="formula-box warn compact-col">
-            $$\begin{aligned} d(v,t) = \|\mu_v - \mu_t\|_2^2 + \underbrace{\|\sigma_v^2\|_1}_{\text{const for } v} + \|\sigma_t^2\|_1 \end{aligned}$$
+            $$d(v,t) = \|\mu_v - \mu_t\|_2^2 + \underbrace{\|\sigma_v^2\|_1}_{\text{const for } v} + \|\sigma_t^2\|_1$$
           </div>
           <ul class="clean warn">
-            <li><strong>No cross-modal $\sigma$ interaction:</strong> For a fixed query $v$, CSD only adds a flat penalty $+\|\sigma_t^2\|_1$ to gallery items.</li>
-            <li><strong>Scale mismatch:</strong> $\text{std}(\|\sigma^2\|_1)$ is <strong>$31\times$ to $193\times$ smaller</strong> than $\text{std}(\|\mu_v - \mu_t\|_2^2)$.</li>
-            <li><strong>Result:</strong> <strong>0.0% Top-1 rank difference</strong> vs. Mean-only (mirrors Table C.7: $40.2$ vs $40.2$ mAP@R).</li>
+            <li><strong>No cross-modal $\sigma$ interaction:</strong> For a fixed query $v$, CSD only adds a flat gallery penalty $+\|\sigma_t^2\|_1$.</li>
+            <li><strong>Scale mismatch:</strong> $\text{std}(\|\sigma^2\|_1)$ is <strong>$31\times\text{–}193\times$ smaller</strong> than $\text{std}(\|\mu_v - \mu_t\|_2^2)$.</li>
+            <li><strong>Result:</strong> <strong>0.0% Top-1 rank difference</strong> vs. Mean-only (mirrors paper Table C.7: $40.2$ vs $40.2$ mAP@R).</li>
           </ul>
         </div>
       </div>
     </section>
 
     <!-- ============================================================ -->
-    <!-- SLIDE 14: CONCLUSION & Q&A                                   -->
+    <!-- SLIDE 19: SUMMARY & Q&A                                      -->
     <!-- ============================================================ -->
     <section class="slide title-slide" data-title="Takeaways & Q&A">
       <div class="title-inner">
-        <div class="kicker"><span class="dot"></span>12 · Summary</div>
+        <div class="kicker"><span class="dot"></span>Summary</div>
         <h2>Key Takeaways</h2>
-        <div class="grid-3" style="margin-top: 28px;">
+        <div class="grid-3" style="margin-top: 26px;">
           <div class="card mint">
-            <div class="kicker" style="margin-bottom: 6px;">01 · Theory &amp; Scale</div>
-            <h3>Exact &amp; Deployable</h3>
-            <p>Closed-form CSD gives <strong>2.97$\times$</strong> ambiguity separation and <strong>$26\text{–}160\times$</strong> faster retrieval with FAISS + $\sigma^2$.</p>
+            <div class="kicker" style="margin-bottom: 6px;">01 · What It Solves</div>
+            <h3>Exact &amp; Scalable</h3>
+            <p>Closed-form CSD replaces MC sampling: <strong>2.97$\times$</strong> ambiguity separation and <strong>26-160$\times$</strong> faster FAISS retrieval.</p>
           </div>
           <div class="card warn">
             <div class="kicker warn" style="margin-bottom: 6px;">02 · Limitations</div>
             <h3>In-Distribution Only</h3>
-            <p>Pretrained $\sigma^2$ flags noisy prompts well, but reflects web complexity (not broadness) and shows <strong>OOD overconfidence</strong>.</p>
+            <p>Flags noisy web prompts well, but tracks web complexity (not broadness) and shows <strong>OOD overconfidence</strong>.</p>
           </div>
           <div class="card">
             <div class="kicker warn" style="margin-bottom: 6px;">03 · Open Gap</div>
             <h3>Passive $\sigma^2$ at Inference</h3>
-            <p>Scale mismatch leaves CSD ranking <strong>0.0%</strong> different from Mean-only; query-aware $\sigma$ interaction is an open direction.</p>
+            <p>Scale mismatch leaves CSD ranking <strong>0.0%</strong> different from Mean-only; query-aware $\sigma$ scoring is an open direction.</p>
           </div>
         </div>
 
-        <div style="text-align: center; margin-top: 44px;">
+        <div style="text-align: center; margin-top: 42px;">
           <h1 style="font-size: clamp(32px, 3vw, 44px); color: var(--mint-700);">Thank You! Questions?</h1>
-          <p style="margin-top: 10px; font-size: 15px;">Press <strong>O</strong> for overview · <strong>← / →</strong> to navigate · <strong>F</strong> for fullscreen</p>
         </div>
       </div>
     </section>
@@ -1096,7 +1397,7 @@
     <footer class="chrome">
       <div id="slide-label">PCME++ · ICLR 2024</div>
       <div class="nav-controls">
-        <span id="counter" style="margin-right: 8px; font-weight: 600;">01 / 14</span>
+        <span id="counter" style="margin-right: 8px; font-weight: 600;">01 / 19</span>
         <button class="nav-btn" id="btn-prev" title="Previous (←)">‹</button>
         <button class="nav-btn" id="btn-next" title="Next (→)">›</button>
         <button class="nav-btn" id="btn-overview" title="Overview (O)">⊞</button>
